@@ -161,7 +161,6 @@ function main() {
 			if (rel.startsWith('src/posPwa/src/') || rel === 'src/posPwa/package.json') {
 				for (const token of identifiers.g08Forbidden) if (line.includes(token)) hits.push({ path: rel, line: lineIndex + 1, rule: 'G08', match: token })
 			}
-			if (hits.some((item) => item.path === rel && item.line === lineIndex + 1)) counts.set(rel, (counts.get(rel) ?? 0) + hits.filter((item) => item.path === rel && item.line === lineIndex + 1).length)
 		}
 	}
 
