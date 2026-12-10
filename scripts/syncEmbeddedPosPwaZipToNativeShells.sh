@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+echo 'REFUSED: retired; embed only the published POS PWA ZIP via the shell release process' >&2
+exit 1
+
 # Sync live Embedded POS OTA zip into POS native shells (bootstrap bundle).
 # Source of truth: https://pos.beamio.ca/update.json + matching BeamioPOS-{ver}.zip
 #
