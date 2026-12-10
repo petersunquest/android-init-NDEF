@@ -78,7 +78,7 @@ try {
 			for (const match of text.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi)) refs.push(match[1].trim())
 			for (const ref of refs) {
 				if (ref.startsWith('/') && !ref.startsWith('/pos/')) issues.push({ path: rel, issue: `subpath build contains root resource path ${ref}` })
-				if (/^(?:\.\/)?assets\//i.test(ref)) issues.push({ path: rel, issue: `subpath build contains relative assets/ resource ${ref}` })
+				if (/^(?:\.\.\/|\.\/)*assets\//i.test(ref)) issues.push({ path: rel, issue: `subpath build contains relative assets/ resource ${ref}` })
 			}
 		}
 		const websocket = /(?:\.\s*WebSocket\b|\bnew\s+WebSocket\s*\(|\bWebSocket\s*\(|\bWebSocket(?:Server|Provider)\b|\b(?:ws|wss):\/\/)/i

@@ -63,7 +63,7 @@ function gitTreeHash(root) {
 	function tree(dir) {
 		const rows = []
 		for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-			if (entry.name === 'UPSTREAM.lock.json') continue
+			if (dir === root && entry.name === 'UPSTREAM.lock.json') continue
 			const full = path.join(dir, entry.name)
 			if (entry.isDirectory()) rows.push({ name: entry.name, isDir: true, mode: '40000', oid: tree(full) })
 			else if (entry.isFile()) {
