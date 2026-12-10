@@ -63,11 +63,17 @@ try {
 	for (const [rel, text] of contents) {
 		const matches = domains.flatMap(({ key, re }) => {
 			re.lastIndex = 0
-			return [...text.matchAll(re)].map((match) => ({ key, index: match.index ?? 0, value: match[0] }))
+			return [...text.matchAll(re)].map((match) => ({ key, start: match.index ?? 0, end: (match.index ?? 0) + match[0].length, value: match[0] }))
 		})
-		if (matches.length) {
+		const legacyMatches = [...text.matchAll(/beamio\.app/gi)].map((match) => ({ start: match.index ?? 0, end: (match.index ?? 0) + match[0].length }))
+		if (legacyMatches.length) {
 			if (rel !== entryPath) issues.push({ path: rel, issue: 'beamio.app reference is prohibited outside entry JS' })
 			else {
+				for (const legacyMatch of legacyMatches) {
+					if (!matches.some((match) => legacyMatch.start >= match.start && legacyMatch.end <= match.end)) {
+						issues.push({ path: rel, issue: 'unapproved beamio.app reference in entry JS' })
+					}
+				}
 				for (const match of matches) observedCounts[match.key] += 1
 			}
 		}
