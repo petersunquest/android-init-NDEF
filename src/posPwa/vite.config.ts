@@ -11,9 +11,12 @@ export default defineConfig({
 	plugins: [react()],
 	base,
 	resolve: {
-		alias: {
-			'@': path.resolve(__dirname, './src'),
-		},
+		alias: [
+			{ find: '@conet.project/chat-sdk/worker', replacement: path.resolve(__dirname, './src/vendor/beamio-chat-sdk/worker/entry.ts') },
+			{ find: /^@conet\.project\/chat-sdk\/(.*)$/, replacement: path.resolve(__dirname, './src/vendor/beamio-chat-sdk') + '/$1.ts' },
+			{ find: '@conet.project/chat-sdk', replacement: path.resolve(__dirname, './src/vendor/beamio-chat-sdk/index.ts') },
+			{ find: '@', replacement: path.resolve(__dirname, './src') },
+		],
 	},
 	build: {
 		target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],

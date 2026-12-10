@@ -9,11 +9,11 @@
     "build": "tsc -b && vite build",
     "build:root": "POS_PWA_BASE=/ tsc -b && POS_PWA_BASE=/ vite build",
     "preview": "vite preview",
-    "preview:pos": "npm run build && vite preview"
+    "preview:pos": "npm run build && vite preview",
+    "check:qa": "node tools/qa-freeze-check.mjs --dir ../.."
   },
   "dependencies": {
     "@noble/hashes": "^1.8.0",
-    "@conet.project/chat-sdk": "file:src/vendor/beamio-chat-sdk",
     "ethers": "^6.15.0",
     "lucide-react": "^0.511.0",
     "openpgp": "^6.3.0",

@@ -1,0 +1,8 @@
+{
+  "upstream": "unknown",
+  "sourceCommit": "b90cfc9ff928306e80ead284ede758b90cd6391f",
+  "sourcePath": "src/posPwa/src/vendor/beamio-chat-sdk",
+  "gitTree": "c25e65d6b4ad7cf89c28b75155db166a5862c8ac",
+  "fileCount": 14,
+  "filesSha256": "386d53462b5f988d6f63d3de19eda0055bd44f815a870bcbbae49fc6e27930ac"
+}

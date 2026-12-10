@@ -20,7 +20,10 @@
 		"resolveJsonModule": true,
 		"baseUrl": ".",
 		"paths": {
-			"@/*": ["./src/*"]
+			"@/*": ["./src/*"],
+			"@conet.project/chat-sdk": ["./src/vendor/beamio-chat-sdk/index.ts"],
+			"@conet.project/chat-sdk/worker": ["./src/vendor/beamio-chat-sdk/worker/entry.ts"],
+			"@conet.project/chat-sdk/*": ["./src/vendor/beamio-chat-sdk/*.ts"]
 		}
 	},
 	"include": ["src", "package.json"]
