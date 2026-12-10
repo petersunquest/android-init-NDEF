@@ -94,6 +94,7 @@ function main() {
 	}
 	const files = listFiles(root)
 	const selectedPrefix = 'src/posPwa/'
+	const isGeneratedOrDependency = (rel) => rel.includes('/node_modules/') || rel.includes('/.git/')
 	const scope = new Set([
 		'src/posPwa/package.json', 'src/posPwa/package-lock.json', 'src/posPwa/index.html',
 		'src/posPwa/vite.config.ts', 'src/posPwa/tsconfig.json', 'src/posPwa/tsconfig.app.json',
@@ -102,6 +103,7 @@ function main() {
 	const scanned = files.filter((file) => {
 		const rel = relative(root, file)
 		if (!rel.startsWith(selectedPrefix)) return false
+		if (isGeneratedOrDependency(rel)) return false
 		if (identifiers.excludedTools.includes(rel)) return false
 		if (rel.startsWith('src/posPwa/tests/')) return false
 		return scope.has(rel) || rel.startsWith('src/posPwa/src/') || rel.startsWith('src/posPwa/public/')
@@ -138,6 +140,7 @@ function main() {
 	const pathRegex = new RegExp(identifiers.pathRules.G06, 'i')
 	for (const file of files) {
 		const rel = relative(root, file)
+		if (isGeneratedOrDependency(rel)) continue
 		if (rel.startsWith(selectedPrefix) && !identifiers.excludedTools.includes(rel) && pathRegex.test(rel.slice(selectedPrefix.length))) {
 			pathHits.push({ path: rel, rule: 'G06' })
 		}
