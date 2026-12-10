@@ -1,8 +1,12 @@
 {
-  "upstream": "unknown",
+  "upstream": "in-repo",
+  "sourceRepo": "https://github.com/petersunquest/android-init-NDEF",
   "sourceCommit": "b90cfc9ff928306e80ead284ede758b90cd6391f",
   "sourcePath": "src/posPwa/src/vendor/beamio-chat-sdk",
   "gitTree": "c25e65d6b4ad7cf89c28b75155db166a5862c8ac",
   "fileCount": 14,
-  "filesSha256": "386d53462b5f988d6f63d3de19eda0055bd44f815a870bcbbae49fc6e27930ac"
+  "filesSha256": "386d53462b5f988d6f63d3de19eda0055bd44f815a870bcbbae49fc6e27930ac",
+  "forkedFrom": "https://github.com/CoNET-project/chat-sdk",
+  "forkNote": "In-repo fork since e3bff7f9 (2026-08-17); vs CoNET-project/chat-sdk de48aee5 only crypto.ts is byte-identical (1/14).",
+  "decision": "Peter 2026-12-10T09:5xZ, POS compliance question 3: compile the in-repo chat-sdk source directly (直接编译仓内源码)."
 }
