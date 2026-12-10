@@ -12,13 +12,13 @@ export default defineConfig({
 	base,
 	resolve: {
 		alias: [
-			{ find: '@conet.project/chat-sdk', replacement: path.resolve(__dirname, './src/vendor/beamio-chat-sdk/index.ts') },
 			{ find: '@conet.project/chat-sdk/envelope', replacement: path.resolve(__dirname, './src/vendor/beamio-chat-sdk/envelope.ts') },
 			{ find: '@conet.project/chat-sdk/nodes', replacement: path.resolve(__dirname, './src/vendor/beamio-chat-sdk/nodes.ts') },
 			{ find: '@conet.project/chat-sdk/protocol', replacement: path.resolve(__dirname, './src/vendor/beamio-chat-sdk/protocol.ts') },
 			{ find: '@conet.project/chat-sdk/types', replacement: path.resolve(__dirname, './src/vendor/beamio-chat-sdk/types.ts') },
 			{ find: '@conet.project/chat-sdk/voice-reorder', replacement: path.resolve(__dirname, './src/vendor/beamio-chat-sdk/voice-reorder.ts') },
 			{ find: /^@conet\.project\/chat-sdk\/worker$/, replacement: path.resolve(__dirname, './src/vendor/beamio-chat-sdk/worker/entry.ts') },
+			{ find: '@conet.project/chat-sdk', replacement: path.resolve(__dirname, './src/vendor/beamio-chat-sdk/index.ts') },
 			{ find: '@', replacement: path.resolve(__dirname, './src') },
 		],
 	},
