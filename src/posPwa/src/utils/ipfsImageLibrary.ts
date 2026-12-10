@@ -30,7 +30,7 @@ export function normalizeFragmentHash(raw: string | undefined | null): string | 
 /**
  * Locked host whitelist for fragment URLs (exact match; no suffix matching for beamio hosts).
  * - current Beamio hosts: /api/fragment
- * - legacy beamio.app hosts: /api/fragment (recognised only to extract the hash; never requested)
+ * - legacy merchant hosts: /api/fragment (recognised only to extract the hash; never requested)
  * - IPFS fragment service: ipfs.conet.network family, /getFragment
  */
 export const BEAMIO_FRAGMENT_HOSTS: ReadonlySet<string> = new Set(['beamio.ca', 'www.beamio.ca'])
@@ -44,13 +44,13 @@ function hostOf(url: string): string | null {
   }
 }
 
-/** True for any URL whose host is a retired beamio.app host (whatever the path). Such URLs are never used as an img src. */
+/** True for any URL whose host is retired (whatever the path). Such URLs are never used as an img src. */
 export function isLegacyBeamioAppUrl(url: string | undefined | null): boolean {
   const h = url ? hostOf(url) : null
   return !!h && LEGACY_BEAMIO_APP_HOSTS.has(h)
 }
 
-/** Parse hash from ipfs.conet.network getFragment, beamio.ca /api/fragment, or legacy beamio.app /api/fragment URLs. */
+/** Parse hash from ipfs.conet.network getFragment, beamio.ca /api/fragment, or legacy merchant URLs. */
 export function parseFragmentHashFromUrl(url: string): string | null {
   try {
     const u = new URL(url.trim())
@@ -71,7 +71,7 @@ export function parseFragmentHashFromUrl(url: string): string | null {
 }
 
 /**
- * Source to show while a URL is unresolved. Retired beamio.app URLs yield '' (never shown as img src).
+ * Source to show while a URL is unresolved. Retired URLs yield '' (never shown as img src).
  * Other URLs pass through unchanged.
  */
 export function safeImgSrcForUnresolved(url: string): string {

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "rules": {
+    "G01": {
+      "description": "QA-prefixed identifiers",
+      "patterns": ["\\bqa[A-Z][A-Za-z0-9_]*\\b"],
+      "examples": ["qaSendId", "qaAttemptToken", "qaSampleSendId", "qaChatInitAttempt", "qaRetryContext", "qaInitAttempt"]
+    },
+    "G02": {
+      "description": "QA/debug/mock environment switches and constants",
+      "patterns": ["\\bQA_[A-Z0-9_]+\\b", "\\bVITE_QA_[A-Z0-9_]*\\b", "\\bREACT_APP_QA_[A-Z0-9_]*\\b", "\\bPOS_QA_[A-Z0-9_]*\\b", "\\bVITE_BEAMIO_BOOT_TRACE\\b", "\\bVITE_DEBUG_[A-Z0-9_]*\\b", "\\bVITE_MOCK_[A-Z0-9_]*\\b"]
+    },
+    "G03": {
+      "description": "QA infix and explicit test doubles",
+      "patterns": ["[a-z0-9]Qa[A-Z][A-Za-z0-9_]*\\b", "\\bqaBypass[A-Za-z0-9_]*\\b", "\\bmockNfc[A-Za-z0-9_]*\\b", "\\bstubNativeBridge[A-Za-z0-9_]*\\b", "\\bfakeReceipt[A-Za-z0-9_]*\\b"]
+    },
+    "G04": {
+      "description": "Global QA mounts and trace hooks",
+      "patterns": ["__beamioQa", "__posQa", "__beamioVerifyTrace", "window\\.BeamioPOSQa", "beamio\\.qa\\.", "pos\\.qa\\."]
+    },
+    "G05": {
+      "description": "QA log and storage markers",
+      "patterns": ["\\[BeamioBoot\\]", "\\[PosQa\\]", "beamio_pos_qa_", "(?:localStorage|sessionStorage)\\.(?:getItem|setItem|removeItem)\\([^)]*qa"]
+    }
+  },
+  "pathRules": {
+    "G06": "(^|/)(qa[^/]*|[^/]*\\.qa\\.[^/]*|[^/]*(mock|stub|fixture)[^/]*)(/|$)"
+  },
+  "g08Forbidden": ["vite-plugin-pwa", "workbox-", "registerSW", "new WebSocket(", "WebSocketServer", "WebSocketProvider", "ws://", "wss://"],
+  "g09Domain": {
+    "needle": "beamio.app",
+    "exemptions": [
+      {"path": "src/posPwa/src/utils/ipfsImageLibrary.ts", "literal": "export const LEGACY_BEAMIO_APP_HOSTS: ReadonlySet<string> = new Set(['beamio.app', 'www.beamio.app'])"},
+      {"path": "src/posPwa/src/bridge/posCashTreesPushBind.ts", "literal": "const IOS_BUNDLE_ID = 'com.beamio.app.pos'"}
+    ]
+  },
+  "binarySkipped": [
+    {"path": "src/posPwa/public/cadd-icon.png", "bytes": 31496, "sha256": "ee83d6aefce5c0d58ec1f055d73d96603fc3acf64a9e31afd6199d26e02374fd"},
+    {"path": "src/posPwa/public/terminal-hero.png", "bytes": 292117, "sha256": "d51bc765d63c9190456f70bc899c33a6dfca7993092c2f3c08668a278d410c74"}
+  ],
+  "testsDirectory": "src/posPwa/tests",
+  "excludedTools": [
+    "src/posPwa/tools/qa-freeze-check.mjs",
+    "src/posPwa/tools/qa-identifier-list.json",
+    "src/posPwa/tools/post-build-guard.mjs"
+  ]
+}
