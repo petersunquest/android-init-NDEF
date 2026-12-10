@@ -1,6 +1,6 @@
 /**
  * Offline check for the POS boot timeout chain (no network, no browser).
- * Run: node --experimental-strip-types scripts/testPosReadFetch.ts
+ * Run: node --experimental-strip-types tests/testPosReadFetch.ts
  *
  * Covers: a hung read is aborted, a failed read rejects with a typed error,
  * and the boot ceiling rejects even when the underlying promise never settles.

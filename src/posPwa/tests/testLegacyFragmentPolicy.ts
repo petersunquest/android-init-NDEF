@@ -3,7 +3,7 @@
  * requests go to the current fragment service, similar domains are not recognised, and no
  * request is ever sent to a retired beamio.app host. Last verified: see DM-POS-01 receipt.
  * Bundled with esbuild (no alias needed) and run under Node:
- *   ./node_modules/.bin/esbuild scripts/testLegacyFragmentPolicy.ts --bundle --platform=node --format=esm --outfile=<scratch>/t.mjs && node <scratch>/t.mjs
+ *   ./node_modules/.bin/esbuild tests/testLegacyFragmentPolicy.ts --bundle --platform=node --format=esm --outfile=<scratch>/t.mjs && node <scratch>/t.mjs
  */
 import assert from 'node:assert/strict'
 import {

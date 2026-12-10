@@ -1,6 +1,6 @@
 /**
  * Offline check: the Merchant OS entry uses beamio.ca and never the legacy biz.beamio.app host.
- * Run: node --experimental-strip-types scripts/testMerchantOsBizUrl.ts
+ * Run: node --experimental-strip-types tests/testMerchantOsBizUrl.ts
  */
 import assert from 'node:assert/strict'
 import { MERCHANT_OS_BIZ_URL } from '../src/utils/merchantOsBizUrl.ts'
