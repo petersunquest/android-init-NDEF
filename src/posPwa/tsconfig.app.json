@@ -22,8 +22,12 @@
 		"paths": {
 			"@/*": ["./src/*"],
 			"@conet.project/chat-sdk": ["./src/vendor/beamio-chat-sdk/index.ts"],
-			"@conet.project/chat-sdk/worker": ["./src/vendor/beamio-chat-sdk/worker/entry.ts"],
-			"@conet.project/chat-sdk/*": ["./src/vendor/beamio-chat-sdk/*.ts"]
+			"@conet.project/chat-sdk/envelope": ["./src/vendor/beamio-chat-sdk/envelope.ts"],
+			"@conet.project/chat-sdk/nodes": ["./src/vendor/beamio-chat-sdk/nodes.ts"],
+			"@conet.project/chat-sdk/protocol": ["./src/vendor/beamio-chat-sdk/protocol.ts"],
+			"@conet.project/chat-sdk/types": ["./src/vendor/beamio-chat-sdk/types.ts"],
+			"@conet.project/chat-sdk/voice-reorder": ["./src/vendor/beamio-chat-sdk/voice-reorder.ts"],
+			"@conet.project/chat-sdk/worker": ["./src/vendor/beamio-chat-sdk/worker/entry.ts"]
 		}
 	},
 	"include": ["src", "package.json"]
