@@ -175,6 +175,7 @@ function main() {
 	const vite = fs.readFileSync(vitePath, 'utf8')
 	const tsconfig = readJson(appConfigPath)
 	const scripts = pkg.scripts ?? {}
+	if (files.some((file) => /^src\/posPwa\/scripts\/test[^/]*\.ts$/i.test(relative(root, file)))) issues.push({ path: 'src/posPwa/scripts', issue: 'G07 offline tests remain under scripts/' })
 	if (Object.keys(scripts).some((name) => name !== 'check:qa' && /qa|mock|debug/i.test(name))) issues.push({ path: 'src/posPwa/package.json', issue: 'G07 build script name contains qa/mock/debug' })
 	if (scripts.build !== 'tsc -b && vite build' || scripts['build:root'] !== 'POS_PWA_BASE=/ tsc -b && POS_PWA_BASE=/ vite build') issues.push({ path: 'src/posPwa/package.json', issue: 'G07 formal build commands changed from approved pair' })
 	if (pkg.dependencies?.['@conet.project/chat-sdk'] !== undefined) issues.push({ path: 'src/posPwa/package.json', issue: 'G07 local chat-sdk dependency remains' })
