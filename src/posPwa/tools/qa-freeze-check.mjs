@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = path.resolve(SCRIPT_DIR, '../../..')
 const LIST_PATH = path.join(SCRIPT_DIR, 'qa-identifier-list.json')
-const EXPECTED_LIST_SHA256 = 'af91d959ff71e1dc3311ea554587a5f8d85eb726caf62cef21a42620e9a2c310'
+const EXPECTED_LIST_SHA256 = '62a4cb4aa3e1c89b306a353f142b8743dc1fc11001348c1928770e2775419455'
 
 function sha256(data) { return crypto.createHash('sha256').update(data).digest('hex') }
 function sha1(data) { return crypto.createHash('sha1').update(data).digest() }

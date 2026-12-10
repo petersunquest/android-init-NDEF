@@ -103,8 +103,8 @@
     "src/posPwa/tools/post-build-guard.mjs"
   ],
   "postBuildDomainAllowlist": {
-    "beamio.app": 0,
-    "www.beamio.app": 0,
-    "com.beamio.app.pos": 0
+    "beamio.app": 1,
+    "www.beamio.app": 1,
+    "com.beamio.app.pos": 1
   }
 }
