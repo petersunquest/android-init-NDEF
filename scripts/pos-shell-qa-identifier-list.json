@@ -1,35 +1,20 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "scope": [
     "src/android/softPOS",
     "src/iOS/softPOS"
   ],
-  "textExtensions": [
-    ".gradle",
-    ".kts",
-    ".java",
-    ".kt",
-    ".xml",
-    ".swift",
-    ".m",
-    ".mm",
-    ".h",
-    ".plist",
-    ".entitlements",
-    ".pbxproj",
-    ".xcconfig",
-    ".sh",
-    ".properties",
-    ".json",
-    ".txt"
-  ],
   "excludedPaths": [
-    { "path": ".git", "reason": "Git metadata, not source or build configuration." },
-    { "path": "build", "reason": "Generated Gradle build output." },
-    { "path": "DerivedData", "reason": "Generated Xcode build output." },
-    { "path": ".gradle", "reason": "Generated Gradle state." },
-    { "path": ".idea", "reason": "Local IDE metadata." },
-    { "path": ".swiftpm", "reason": "Generated Swift package state." },
+    { "path": "src/android/softPOS/build", "reason": "Generated root Gradle build output; exact path only." },
+    { "path": "src/android/softPOS/app/build", "reason": "Generated Android app build output; exact path only." },
+    { "path": "src/android/softPOS/.gradle", "reason": "Generated Gradle state; exact path only." },
+    { "path": "src/android/softPOS/.idea", "reason": "Local Android Studio metadata; exact path only." },
+    { "path": "src/iOS/softPOS/DerivedData", "reason": "Generated Xcode output; exact path only." },
+    { "path": "src/iOS/softPOS/.build", "reason": "Generated Swift build output; exact path only." },
+    { "path": "src/iOS/softPOS/.swiftpm", "reason": "Generated Swift package state; exact path only." },
+    { "path": "src/iOS/softPOS/.idea", "reason": "Local IDE metadata; exact path only." },
+    { "path": "src/android/softPOS/.git", "reason": "Android shell Git metadata; exact path only." },
+    { "path": "src/iOS/softPOS/.git", "reason": "iOS shell Git metadata; exact path only." },
     { "path": "google-services.json", "reason": "Credential/configuration file explicitly forbidden to read." },
     { "path": "GoogleService-Info.plist", "reason": "Credential/configuration file explicitly forbidden to read." },
     { "path": ".env*", "reason": "Environment files explicitly forbidden to read." },
@@ -40,10 +25,36 @@
     { "path": "*.mobileprovision", "reason": "Signing material explicitly forbidden to read." },
     { "path": "keystore.properties", "reason": "Signing material explicitly forbidden to read." },
     { "path": "local.properties", "reason": "May contain signing configuration; excluded without reading." },
-    { "path": "*.zip", "reason": "Binary embedded bundles are counted and hash-checked, not text-scanned." },
-    { "path": "*.apk", "reason": "Generated package, not source." },
-    { "path": "*.ipa", "reason": "Generated package, not source." },
-    { "path": "*.xcarchive", "reason": "Generated Xcode archive." }
+    { "path": "*.zip", "reason": "Binary UI bundle; counted and hash-checked, not text-scanned." },
+    { "path": "*.apk", "reason": "Compiled package in source tree is reported as a finding." },
+    { "path": "*.ipa", "reason": "Compiled package in source tree is reported as a finding." },
+    { "path": "*.xcarchive", "reason": "Compiled archive in source tree is reported as a finding." }
+  ],
+  "binaryExtensions": [
+    { "extension": ".zip", "reason": "Embedded UI package, separately counted and SHA-256 checked." },
+    { "extension": ".png", "reason": "Raster image asset." },
+    { "extension": ".jpg", "reason": "Raster image asset." },
+    { "extension": ".jpeg", "reason": "Raster image asset." },
+    { "extension": ".gif", "reason": "Raster image asset." },
+    { "extension": ".webp", "reason": "Raster image asset." },
+    { "extension": ".ico", "reason": "Icon asset." },
+    { "extension": ".icns", "reason": "Icon asset." },
+    { "extension": ".pdf", "reason": "Document asset." },
+    { "extension": ".jar", "reason": "Compiled Java archive." },
+    { "extension": ".class", "reason": "Compiled Java bytecode." },
+    { "extension": ".dex", "reason": "Compiled Android bytecode." },
+    { "extension": ".so", "reason": "Native shared library." },
+    { "extension": ".dylib", "reason": "Native shared library." },
+    { "extension": ".a", "reason": "Static library." },
+    { "extension": ".car", "reason": "Compiled Apple asset catalog." },
+    { "extension": ".ttf", "reason": "Font asset." },
+    { "extension": ".otf", "reason": "Font asset." },
+    { "extension": ".mp3", "reason": "Audio asset." },
+    { "extension": ".mp4", "reason": "Video asset." },
+    { "extension": ".storyboardc", "reason": "Compiled storyboard bundle." },
+    { "extension": ".nib", "reason": "Compiled interface asset." },
+    { "extension": ".apk", "reason": "Compiled package; reported as a finding." },
+    { "extension": ".ipa", "reason": "Compiled package; reported as a finding." }
   ],
   "embeddedZip": {
     "android": "src/android/softPOS/app/src/main/assets/BeamioPOS.zip",
@@ -51,11 +62,32 @@
     "expectedSha256": "b726411c9275985cc8515d15c64c0b592fec4b30cf5e4da374ebd813d336be7e",
     "exactlyOnePerShell": true
   },
+  "domainPackageAllowlist": [
+    "com.beamio.app",
+    "com.beamio.app.qa",
+    "com.beamio.app.pos.qa"
+  ],
+  "pathRules": [
+    { "id": "QA_PATH_OR_RECEIVER", "regex": "(?:^|/)(?:qa|testdebug|debug)(?:/|$)", "flags": "i", "description": "QA-only source sets and directories; one finding per file." }
+  ],
   "patterns": [
-    { "id": "QA_IDENTIFIER", "regex": "\\b(?:qa[A-Z][A-Za-z0-9_]*|[A-Za-z0-9_]*Qa[A-Z][A-Za-z0-9_]*|QA_[A-Z0-9_]+|QA_NAV)\\b", "description": "QA-specific identifiers, switches, or injected receivers." },
-    { "id": "QA_PATH_OR_RECEIVER", "regex": "(?:/|\\\\)(?:qa|testDebug|debug)/|BroadcastReceiver|QA_NAV", "description": "QA-only source paths or receiver declarations." },
-    { "id": "QA_BUILD_VARIANT", "regex": "(?:productFlavors|create\\s*\\(\\s*['\"]qa|configuration\\s*=\\s*['\"]qa|QA_MODE|BUILD_TYPE_QA)", "flags": "gi", "description": "Explicit QA build variants or dual-mode build switches." },
-    { "id": "RETIRED_DOMAIN_URL", "regex": "https?://(?:[a-z0-9-]+\\.)*beamio\\.app(?:[:/\\?#]|$)", "flags": "gi", "description": "A URL that can direct a request to the retired beamio.app domain." },
+    { "id": "QA_IDENTIFIER", "regex": "\\b(?:devActivity|devNavigateMainFrame|isDebuggableBuild|qa[_-]?(?:nav|mode|log)|qalog|is[_-]?qa|enable[_-]?qa|qaNav[A-Za-z0-9_]*|QANav[A-Za-z0-9_]*|BeamioQaNav[A-Za-z0-9_]*)\\b", "flags": "gi", "description": "Registered QA-only identifiers, controls, and navigation hooks." },
+    { "id": "QA_IDENTIFIER", "regex": "\\b(?:Qa(?!Nav|Mode|Log)[A-Z]\\w*|QA_(?!NAV(?:_|\\b)|MODE(?:_|\\b)|LOG(?:_|\\b))[A-Z0-9_]+|qa(?!Nav|Mode|Log)[A-Z]\\w*)\\b", "flags": "g", "description": "General QA-only identifier forms not already covered by the named navigation/logging rules." },
+    { "id": "QA_LOG_TAG", "regex": "\\bBeamioPOS[-_ ]QA\\b", "flags": "gi", "description": "QA-specific application log tag." },
+    { "id": "QA_PACKAGE", "regex": "\\bcom\\.beamio\\.app(?:\\.pos)?\\.qa(?:\\.[A-Za-z0-9_]+)*\\b|android:name\\s*=\\s*['\\\"][^'\\\"]*\\.qa\\.[A-Za-z0-9_.$]+", "flags": "gi", "description": "QA-only application package or subsystem, including Android .qa. component names." },
+    { "id": "QA_RECEIVER", "regex": "\\b(?:QaNav|QANav)[A-Za-z0-9_]*Receiver\\b", "flags": "g", "description": "QA navigation receiver declarations and references." },
+    { "id": "QA_RECEIVER", "regex": "\\b(?:Qa(?!Nav)|QA(?!Nav))\\w*Receiver\\b", "flags": "gi", "description": "General QA-only receiver declarations and references; Nav forms remain covered by the specific rule." },
+    { "id": "QA_BUILD_VARIANT", "regex": "(?:productFlavors|(?:register|getByName|create)\\s*\\(\\s*['\\\"]qa['\\\"]\\s*\\)|name\\s*=\\s*['\\\"]?QA['\\\"]?|buildConfiguration\\s*=\\s*['\\\"]?QA['\\\"]?|SWIFT_ACTIVE_COMPILATION_CONDITIONS[^\\r\\n]*\\bQA\\b|QA_MODE|BUILD_TYPE_QA|\\bval\\s+qa\\s+by\\s+creating\\b|\\bbuildTypes\\s*\\{[^\\r\\n]*\\bqa\\s*\\{)", "flags": "gi", "description": "Explicit QA build variants or dual-mode build switches." },
+    { "id": "RETIRED_DOMAIN_SPLIT", "regex": "(?:['\\\"]beamio\\.['\\\"]\\s*\\+\\s*['\\\"]app['\\\"]|['\\\"]beamio['\\\"]\\s*\\+\\s*['\\\"]\\.app['\\\"]|['\\\"]pos['\\\"]\\s*\\+\\s*['\\\"]\\.beamio['\\\"]\\s*\\+\\s*['\\\"]\\.app['\\\"])", "flags": "gi", "description": "Retired domain assembled from string segments." },
     { "id": "WEBSOCKET", "regex": "(?:wss?://|\\bWebSocket(?:Server|Provider)?\\b|\\bnew\\s+WebSocket\\s*\\()", "flags": "gi", "description": "WebSocket endpoint, client, server, or provider." }
-  ]
+  ],
+  "retiredDomain": {
+    "needle": "beamio.app",
+    "description": "Any retired domain occurrence is blocked unless it is exactly an allowlisted package identifier.",
+    "packageAllowlist": [
+      "com.beamio.app",
+      "com.beamio.app.qa",
+      "com.beamio.app.pos.qa"
+    ]
+  }
 }

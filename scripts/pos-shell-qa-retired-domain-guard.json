@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "4bb05fd36e38e4a8bdb54f0c3895e504b7e1e98f",
+  "policy": "Only exact path + source-line SHA-256 + occurrence-count matches are suppressed; entries may only shrink.",
+  "entries": [
+    {
+      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/embedded/BeamioHostPolicy.kt",
+      "line": 7,
+      "lineSha256": "49c5b0ccb93d71be1502bf29c203a7f2ee65f54be2a6b0231e892d69e1c62cfd",
+      "count": 2,
+      "role": "COMMENT",
+      "reason": "注释说明消费者及未映射旧域路径返回 CANCEL，未发出网络请求。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/embedded/BeamioHostPolicy.kt",
+      "line": 16,
+      "lineSha256": "e103482db049a9aa367e246b7dfff14d60ba0b95a0e4ab5f26d6d09f5a3c3e23",
+      "count": 2,
+      "role": "HOST_SET",
+      "reason": "仅将消费者主机分类；策略对旧消费者页返回 CANCEL，对 POS 路径返回 MAP_LOCAL。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/embedded/BeamioHostPolicy.kt",
+      "line": 18,
+      "lineSha256": "8b786e5842144e6ce7299b3f1f8a9aa8e4fa9f279ec596eb4b940e084c593318",
+      "count": 1,
+      "role": "COMMENT",
+      "reason": "注释说明 POS 主机的嵌入资源映射用途，不会请求旧主机。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/embedded/BeamioHostPolicy.kt",
+      "line": 19,
+      "lineSha256": "ece3413b7b8be16765fe25181f141da61c0305a616e4fc5a08ce02120ebc98fa",
+      "count": 1,
+      "role": "HOST_SET",
+      "reason": "仅作为 POS 主机分类集合；后续策略将资源映射到内嵌包，旁路路径取消或走新域。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/embedded/BeamioHostPolicy.kt",
+      "line": 22,
+      "lineSha256": "31ed9192fc975b000feb5c28ba048ce41b8288a0bb46e68390679d2019f24439",
+      "count": 3,
+      "role": "HOST_SET",
+      "reason": "仅供旧域拒绝策略做主机分类；不作为请求目标。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/embedded/BeamioHostPolicy.kt",
+      "line": 36,
+      "lineSha256": "aed565f61743782c0db04077da387ec0cddf5ce849cfa1ecc4c5b941f0e4d6bf",
+      "count": 1,
+      "role": "MAP_LOCAL",
+      "reason": "旧 POS 主机的普通页面映射内嵌包，API/OG 等旁路路径返回 CANCEL。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/embedded/EmbeddedPwaHost.kt",
+      "line": 14,
+      "lineSha256": "474393595552e6e12076b48b0d47cb50bfa04adcad37193c096e2e4173f8a0fb",
+      "count": 2,
+      "role": "COMMENT",
+      "reason": "注释说明旧域匹配用于保护本地内嵌包和远端回退，不发网络请求。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/embedded/EmbeddedPwaHost.kt",
+      "line": 19,
+      "lineSha256": "a7186d0994c9f402af4509bcef8f409f525d573896d2e248b5cb3934295681ab",
+      "count": 2,
+      "role": "CANCEL",
+      "reason": "纯主机分类谓词；调用方对未映射旧域本地拒绝，对 POS 页面先映射内嵌包。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/embedded/EmbeddedPwaHost.kt",
+      "line": 86,
+      "lineSha256": "caa71c6161b59943f2609908e1d118152a06c271f5db2dfb40bff076c2dcd8ec",
+      "count": 1,
+      "role": "MAP_LOCAL",
+      "reason": "旧 POS 主机进入本地资源映射流程，函数返回 asset-loader 本地 URI。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/embedded/EmbeddedPwaHost.kt",
+      "line": 87,
+      "lineSha256": "6d9aaf538f3a73329898a3ad1f3cd1bbe52d9f111c13123dd18d3bc78f92d9ef",
+      "count": 2,
+      "role": "MAP_LOCAL",
+      "reason": "消费者旧主机仅对 /pos 路径改写为内嵌资源路径；其他路径返回 null 后由旧域策略本地拒绝。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/embedded/EmbeddedPwaHost.kt",
+      "line": 103,
+      "lineSha256": "53d43b4d554f22247a105c003b86066bc6c0e390ebaefb7641befd971405f2c6",
+      "count": 1,
+      "role": "COMMENT",
+      "reason": "注释说明未映射旧域被拒绝；注释不产生网络请求。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/MainActivity.kt",
+      "line": 929,
+      "lineSha256": "99ce1c8d7b201646fb30d313e42fbfd1ccdbeadf255118349aa390425b71e5d7",
+      "count": 1,
+      "role": "COMMENT",
+      "reason": "注释说明 CashTrees SUN/NDEF 的导航意图；注释不执行网络操作，运行时仍由本地映射或取消策略处理。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/MainActivity.kt",
+      "line": 932,
+      "lineSha256": "e4f69d0b49285f911af92f0251225a81fbf368b67b77c73ff46bce3320e3ab7a",
+      "count": 1,
+      "role": "COMMENT",
+      "reason": "注释描述消费者页和旧域导航的拒绝约束；注释不发请求。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/MainActivity.kt",
+      "line": 933,
+      "lineSha256": "dd38e97820b1606cb8dcc0ce8a1c6073149ea4654cd6d1a536e817dfb5fa8152",
+      "count": 1,
+      "role": "COMMENT",
+      "reason": "注释明确旧域不能请求网络；只作安全意图说明。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/MainActivity.kt",
+      "line": 946,
+      "lineSha256": "011ad63021a3672853e253a0b38e4bbec050cfa14e34fee1e0923e422f9cf850",
+      "count": 1,
+      "role": "COMMENT",
+      "reason": "注释描述 NDEF 旧域链接拦截；注释不发请求。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/MainActivity.kt",
+      "line": 947,
+      "lineSha256": "05e06e079e208e14d025efb7a7b222d05c2a260f78abbc7d10fd88cec141f11d",
+      "count": 1,
+      "role": "CANCEL",
+      "reason": "仅识别 NDEF 检查范围；后续主框架导航策略会将旧域映射到本地或在本地取消。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/MainActivity.kt",
+      "line": 948,
+      "lineSha256": "ed015f884d94e5d4ac10915a69cebf4bc2a2c16245f0e9d9fcf58c1f88e4397b",
+      "count": 1,
+      "role": "CANCEL",
+      "reason": "仅排除 CashTrees 主机的 NDEF 特定判断；通用旧域主机策略随后在本地映射或取消。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/MainActivity.kt",
+      "line": 949,
+      "lineSha256": "39d688aaca96f7bea1ca1cfe1804eb33f398263993019ca57f545819a2778e73",
+      "count": 1,
+      "role": "CANCEL",
+      "reason": "仅排除 POS 主机的 NDEF 特定判断；POS 旧域页面随后映射到本地，旁路路径由旧域策略取消。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/MainActivity.kt",
+      "line": 985,
+      "lineSha256": "28a7f6d3a314c5e34aeaaa1ce5fb9adaaad3a21b84cb5b3e73af768885d6188f",
+      "count": 1,
+      "role": "COMMENT",
+      "reason": "注释说明旧域请求由本地生成 403 空响应；注释本身不发请求。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/test/java/com/beamio/app/embedded/BeamioHostPolicyTest.kt",
+      "line": 31,
+      "lineSha256": "117a24197ef2e0d46cd0cebd1c88d7f5c36869ed42712a7835446f46f70f8cf8",
+      "count": 1,
+      "role": "TEST",
+      "reason": "纯 JVM 单测断言旧 POS 普通页面返回 MAP_LOCAL，不执行网络客户端。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/test/java/com/beamio/app/embedded/BeamioHostPolicyTest.kt",
+      "line": 32,
+      "lineSha256": "48a17e68b44d0d8ddf4c15d7552f4dcbe74799e3d8229a6d5ee60b3d8f0d8cb2",
+      "count": 1,
+      "role": "TEST",
+      "reason": "纯 JVM 单测断言旧 POS 首页返回 MAP_LOCAL，不执行网络客户端。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/test/java/com/beamio/app/embedded/BeamioHostPolicyTest.kt",
+      "line": 33,
+      "lineSha256": "1a5bb3568941e92875db7dc18baf5ea76685888ae183fcbd787cc38b7e3df786",
+      "count": 1,
+      "role": "TEST",
+      "reason": "纯 JVM 单测断言旧 POS API 路径返回 CANCEL，不执行网络客户端。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/test/java/com/beamio/app/embedded/BeamioHostPolicyTest.kt",
+      "line": 34,
+      "lineSha256": "00caea1c2c0120114d7dbb4604f2f00f04767a2d3b2eb5983595d09068089f0f",
+      "count": 1,
+      "role": "TEST",
+      "reason": "纯 JVM 单测断言旧 POS OG 路径返回 CANCEL，不执行网络客户端。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/test/java/com/beamio/app/embedded/BeamioHostPolicyTest.kt",
+      "line": 60,
+      "lineSha256": "d788ca6612f1426ac89aecf37352571fd659d02c4214ac7b0902c88a70ec205d",
+      "count": 1,
+      "role": "TEST",
+      "reason": "纯 JVM 单测断言 CANCEL 的远端 host 为空，不执行网络客户端。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/test/java/com/beamio/app/embedded/LegacyHostPolicyTest.kt",
+      "line": 7,
+      "lineSha256": "21cca9a72be0a58400457f3531d0953d676dea6e3183cc0f69f60b4663863e8b",
+      "count": 1,
+      "role": "COMMENT",
+      "reason": "注释说明纯 JVM 测试验证旧域拒绝，不执行网络请求。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/test/java/com/beamio/app/embedded/LegacyHostPolicyTest.kt",
+      "line": 12,
+      "lineSha256": "9dee532f79ce11d28d5c4ad4c79168e3e7b520e341c3a484c0ba4d0a9c7a30bd",
+      "count": 1,
+      "role": "TEST",
+      "reason": "纯 JVM 单测输入旧域主机字符串，测试纯字符串谓词，不执行网络客户端。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/test/java/com/beamio/app/embedded/LegacyHostPolicyTest.kt",
+      "line": 13,
+      "lineSha256": "1e7d0c0dc675788642c131f1f48d00951340aea0ab9667c579828f4daefb503c",
+      "count": 1,
+      "role": "TEST",
+      "reason": "纯 JVM 单测输入旧域主机字符串，测试纯字符串谓词，不执行网络客户端。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/test/java/com/beamio/app/embedded/LegacyHostPolicyTest.kt",
+      "line": 14,
+      "lineSha256": "eea6713246fadbf72f1f5d9791450e29fbca945a66938667899e11de27268413",
+      "count": 1,
+      "role": "TEST",
+      "reason": "纯 JVM 单测输入旧域主机字符串，测试纯字符串谓词，不执行网络客户端。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/test/java/com/beamio/app/embedded/LegacyHostPolicyTest.kt",
+      "line": 15,
+      "lineSha256": "3644a549b27778f863c3ee4330ad67995b6e713db5b4cee0d95a1ef344e36808",
+      "count": 1,
+      "role": "TEST",
+      "reason": "纯 JVM 单测输入旧域主机字符串，测试纯字符串谓词，不执行网络客户端。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/test/java/com/beamio/app/embedded/LegacyHostPolicyTest.kt",
+      "line": 16,
+      "lineSha256": "1be6fcb5df69085b7e0ed21f0e912fb97d84084eca9c5e66ed86ffadce059108",
+      "count": 1,
+      "role": "TEST",
+      "reason": "纯 JVM 单测输入旧域主机字符串，测试纯字符串谓词，不执行网络客户端。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/test/java/com/beamio/app/embedded/LegacyHostPolicyTest.kt",
+      "line": 17,
+      "lineSha256": "d39b356e543ac44dc458376661716029757f58169916bace2dd6766fcd9a0185",
+      "count": 1,
+      "role": "TEST",
+      "reason": "纯 JVM 单测输入旧域主机字符串，测试纯字符串谓词，不执行网络客户端。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/test/java/com/beamio/app/embedded/LegacyHostPolicyTest.kt",
+      "line": 18,
+      "lineSha256": "1665bc0288aff001336f17845f5a7eddbf3c41b229431ced978e536ed068e25f",
+      "count": 1,
+      "role": "TEST",
+      "reason": "纯 JVM 单测输入大小写变体，测试纯字符串谓词，不执行网络客户端。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/test/java/com/beamio/app/embedded/LegacyHostPolicyTest.kt",
+      "line": 19,
+      "lineSha256": "bbf7305fd4621a0d855faeb0bbd34afd242b3cbfdfd699ae840cf362a63a0e70",
+      "count": 1,
+      "role": "TEST",
+      "reason": "纯 JVM 单测输入尾点变体，测试纯字符串谓词，不执行网络客户端。"
+    },
+    {
+      "path": "src/android/softPOS/app/src/test/java/com/beamio/app/embedded/LegacyHostPolicyTest.kt",
+      "line": 32,
+      "lineSha256": "87c2a985d83bfcfbb777f9fe75a55b2c593cef9a6ebff8967d32fa78879a4165",
+      "count": 4,
+      "role": "TEST",
+      "reason": "纯 JVM 单测输入相似但非旧域的主机字符串，测试纯字符串谓词，不执行网络客户端。"
+    },
+    {
+      "path": "src/iOS/softPOS/CashTrees_iOSTests/BeamioHostPolicyTests.swift",
+      "line": 29,
+      "lineSha256": "01ad283cff4da0a8774fd2e2232478ac3958c6aadb4bc82e1202c88dc20516ab",
+      "count": 1,
+      "role": "TEST",
+      "reason": "纯策略单测断言旧 POS 根路径为 mapLocal，不执行网络客户端。"
+    },
+    {
+      "path": "src/iOS/softPOS/CashTrees_iOSTests/BeamioHostPolicyTests.swift",
+      "line": 30,
+      "lineSha256": "0c1ea3feb74a3390078827f333089651e56dbe6519f47827bd8b91e96e8fdf15",
+      "count": 1,
+      "role": "TEST",
+      "reason": "纯策略单测断言旧 POS 首页为 mapLocal，不执行网络客户端。"
+    },
+    {
+      "path": "src/iOS/softPOS/CashTrees_iOSTests/BeamioHostPolicyTests.swift",
+      "line": 31,
+      "lineSha256": "a73b130a1b5ecf51b7cbba078d24cdc4ee674dd91bd7911fe055e2b0f4e8c442",
+      "count": 1,
+      "role": "TEST",
+      "reason": "纯策略单测断言旧 POS API 路径为 cancel，不执行网络客户端。"
+    },
+    {
+      "path": "src/iOS/softPOS/CashTrees_iOSTests/BeamioHostPolicyTests.swift",
+      "line": 32,
+      "lineSha256": "282fdb1033511b5c77c626234f76922c283986cf63729849c8e98386ad6428b6",
+      "count": 1,
+      "role": "TEST",
+      "reason": "纯策略单测断言旧 POS OG 路径为 cancel，不执行网络客户端。"
+    },
+    {
+      "path": "src/iOS/softPOS/CashTrees_iOSTests/BeamioHostPolicyTests.swift",
+      "line": 54,
+      "lineSha256": "90bb9b985ddd17146d98c99a7159240d62b5d59e50b1993088f6d81d6294f6ef",
+      "count": 1,
+      "role": "TEST",
+      "reason": "纯策略单测断言 cancel 的远端 host 为空，不执行网络客户端。"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/BeamioDeepLink.swift",
+      "line": 30,
+      "lineSha256": "b032c5116eff8cd639ac7d1d4e9e451312ddd4a76121f1485d304e15579ac424",
+      "count": 1,
+      "role": "HOST_SET",
+      "reason": "只作为 HTTPS 深链候选主机；接收后统一改写为内嵌 scheme 再交给 WebKit。"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/BeamioDeepLink.swift",
+      "line": 31,
+      "lineSha256": "91d6215b1d2a971cf8a6b81db47d816b731fbb74f6f6c3638013cb18cd2b3177",
+      "count": 1,
+      "role": "HOST_SET",
+      "reason": "只作为 HTTPS 深链候选主机；接收后统一改写为内嵌 scheme 再交给 WebKit。"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/BeamioDeepLink.swift",
+      "line": 32,
+      "lineSha256": "092fb0c040938f286094867e2b3c05b3fddabedd738f9d80d2da1aebf363851d",
+      "count": 1,
+      "role": "HOST_SET",
+      "reason": "只作为 HTTPS POS 深链候选主机；后续映射为内嵌 scheme，旁路路径被拒绝。"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/BeamioDeepLink.swift",
+      "line": 49,
+      "lineSha256": "02e25bef5021179989a792bce46c7ed1ca6f8659b38d261f122c031818e0af0b",
+      "count": 2,
+      "role": "MAP_LOCAL",
+      "reason": "仅对 POS 路径调整本地资源路径，最终生成内嵌 scheme URL。"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/BeamioDeepLink.swift",
+      "line": 128,
+      "lineSha256": "e4e19f2ba4e047c24c000e6bf8641d46569b14a3a1c1bcbc1b429f63f1ff6f07",
+      "count": 1,
+      "role": "MAP_LOCAL",
+      "reason": "只允许 POS 页面进入后续流程；调用点将远端 URL 改写为本地内嵌 scheme。"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/BeamioDeepLink.swift",
+      "line": 131,
+      "lineSha256": "02e25bef5021179989a792bce46c7ed1ca6f8659b38d261f122c031818e0af0b",
+      "count": 2,
+      "role": "MAP_LOCAL",
+      "reason": "只允许消费者主机的 /pos 路径；调用点将 URL 改写为本地内嵌 scheme。"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/BeamioHostPolicy.swift",
+      "line": 8,
+      "lineSha256": "92c0ff1cc98bbd79d99d74136bcb32001f57297c9cc523819013a2f5ad48f8ba",
+      "count": 2,
+      "role": "COMMENT",
+      "reason": "注释说明消费者与未映射旧域路径在本地取消；注释不发请求。"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/BeamioHostPolicy.swift",
+      "line": 24,
+      "lineSha256": "ae02d5e51cca5025a93fe7932a460b078bf377de4437f7b909ee6e66c504fd78",
+      "count": 2,
+      "role": "HOST_SET",
+      "reason": "仅将消费者主机分类；旧消费者页返回 cancel，POS 路径返回 mapLocal。"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/BeamioHostPolicy.swift",
+      "line": 26,
+      "lineSha256": "325244bcfd7659d7312166bd165c497db8519a8c82b6feaa09192cbc239f2767",
+      "count": 1,
+      "role": "COMMENT",
+      "reason": "注释说明 POS 主机将映射到内嵌资源；注释不发请求。"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/BeamioHostPolicy.swift",
+      "line": 27,
+      "lineSha256": "837797da58f18f5fb5ca9fabaa9920cbbe5a32ec7adda12b28472df1c217bbb2",
+      "count": 1,
+      "role": "HOST_SET",
+      "reason": "仅作为 POS 主机分类集合；后续策略将资源映射到内嵌方案。"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/BeamioHostPolicy.swift",
+      "line": 30,
+      "lineSha256": "111599dffc99039096923d6f85d00902394eda537a01eb759039db475af4461f",
+      "count": 3,
+      "role": "HOST_SET",
+      "reason": "仅供旧域拒绝策略分类；不作为请求目标。"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/BeamioHostPolicy.swift",
+      "line": 48,
+      "lineSha256": "455d311f16b4a3295ccad2102ec5125622e1f1873f5181a0735ca9f24e46f6b1",
+      "count": 1,
+      "role": "MAP_LOCAL",
+      "reason": "识别旧 POS 主机并交由本地策略处理；普通页面映射内嵌资源，旁路路径本地取消。"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/ContentView.swift",
+      "line": 168,
+      "lineSha256": "3573f1c54107c76d03ba1e973e90bdea9f941b06674d56acdc9e2fd50baac9ae",
+      "count": 1,
+      "role": "COMMENT",
+      "reason": "注释说明已有 NDEF 标签的旧域链接会被拦截；注释不发请求。"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/ContentView.swift",
+      "line": 169,
+      "lineSha256": "0ee2d1eab9c7adb1de7de1ea5aa39c963845b3fb33b672b1e3d474005ef307f9",
+      "count": 1,
+      "role": "CANCEL",
+      "reason": "仅筛选 NDEF 主框架候选；命中 SUN 路径/查询会取消，未命中时后续主框架策略仍映射或取消旧域。"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/ContentView.swift",
+      "line": 388,
+      "lineSha256": "6c64642e46e23b318eaa6b909e104f2afc2ec149be2b07f4c9c98c7595400f53",
+      "count": 1,
+      "role": "COMMENT",
+      "reason": "注释说明旧域请求不交给 WebKit；实际代码在下方对旧域执行 cancel 或内嵌 URL 加载。"
+    }
+  ]
+}
