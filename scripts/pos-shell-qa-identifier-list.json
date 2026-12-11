@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "scope": [
+    "src/android/softPOS",
+    "src/iOS/softPOS"
+  ],
+  "textExtensions": [
+    ".gradle",
+    ".kts",
+    ".java",
+    ".kt",
+    ".xml",
+    ".swift",
+    ".m",
+    ".mm",
+    ".h",
+    ".plist",
+    ".entitlements",
+    ".pbxproj",
+    ".xcconfig",
+    ".sh",
+    ".properties",
+    ".json",
+    ".txt"
+  ],
+  "excludedPaths": [
+    { "path": ".git", "reason": "Git metadata, not source or build configuration." },
+    { "path": "build", "reason": "Generated Gradle build output." },
+    { "path": "DerivedData", "reason": "Generated Xcode build output." },
+    { "path": ".gradle", "reason": "Generated Gradle state." },
+    { "path": ".idea", "reason": "Local IDE metadata." },
+    { "path": ".swiftpm", "reason": "Generated Swift package state." },
+    { "path": "google-services.json", "reason": "Credential/configuration file explicitly forbidden to read." },
+    { "path": "GoogleService-Info.plist", "reason": "Credential/configuration file explicitly forbidden to read." },
+    { "path": ".env*", "reason": "Environment files explicitly forbidden to read." },
+    { "path": "*.keystore", "reason": "Signing material explicitly forbidden to read." },
+    { "path": "*.jks", "reason": "Signing material explicitly forbidden to read." },
+    { "path": "*.p12", "reason": "Signing material explicitly forbidden to read." },
+    { "path": "*.p8", "reason": "Signing material explicitly forbidden to read." },
+    { "path": "*.mobileprovision", "reason": "Signing material explicitly forbidden to read." },
+    { "path": "keystore.properties", "reason": "Signing material explicitly forbidden to read." },
+    { "path": "local.properties", "reason": "May contain signing configuration; excluded without reading." },
+    { "path": "*.zip", "reason": "Binary embedded bundles are counted and hash-checked, not text-scanned." },
+    { "path": "*.apk", "reason": "Generated package, not source." },
+    { "path": "*.ipa", "reason": "Generated package, not source." },
+    { "path": "*.xcarchive", "reason": "Generated Xcode archive." }
+  ],
+  "embeddedZip": {
+    "android": "src/android/softPOS/app/src/main/assets/BeamioPOS.zip",
+    "ios": "src/iOS/softPOS/softPOS/BeamioPOS.zip",
+    "expectedSha256": "b726411c9275985cc8515d15c64c0b592fec4b30cf5e4da374ebd813d336be7e",
+    "exactlyOnePerShell": true
+  },
+  "patterns": [
+    { "id": "QA_IDENTIFIER", "regex": "\\b(?:qa[A-Z][A-Za-z0-9_]*|[A-Za-z0-9_]*Qa[A-Z][A-Za-z0-9_]*|QA_[A-Z0-9_]+|QA_NAV)\\b", "description": "QA-specific identifiers, switches, or injected receivers." },
+    { "id": "QA_PATH_OR_RECEIVER", "regex": "(?:/|\\\\)(?:qa|testDebug|debug)/|BroadcastReceiver|QA_NAV", "description": "QA-only source paths or receiver declarations." },
+    { "id": "QA_BUILD_VARIANT", "regex": "(?:productFlavors|create\\s*\\(\\s*['\"]qa|configuration\\s*=\\s*['\"]qa|QA_MODE|BUILD_TYPE_QA)", "flags": "gi", "description": "Explicit QA build variants or dual-mode build switches." },
+    { "id": "RETIRED_DOMAIN_URL", "regex": "https?://(?:[a-z0-9-]+\\.)*beamio\\.app(?:[:/\\?#]|$)", "flags": "gi", "description": "A URL that can direct a request to the retired beamio.app domain." },
+    { "id": "WEBSOCKET", "regex": "(?:wss?://|\\bWebSocket(?:Server|Provider)?\\b|\\bnew\\s+WebSocket\\s*\\()", "flags": "gi", "description": "WebSocket endpoint, client, server, or provider." }
+  ]
+}

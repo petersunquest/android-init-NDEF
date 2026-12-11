@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "generatedFromCommit": "4bb05fd36e38e4a8bdb54f0c3895e504b7e1e98f",
+  "policy": "Entries are allowlisted in the checker and may only be removed; adding any entry requires separate approval and a reviewed checker change.",
+  "findings": [
+    {
+      "path": "src/android/softPOS/app/src/debug/AndroidManifest.xml",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QaNavReceiver",
+      "line": 6,
+      "lineSha256": "44c7380db1d8e879c3a578aaf4bc4a48c1ae059db04a1a5400322ea9960cd52f"
+    },
+    {
+      "path": "src/android/softPOS/app/src/debug/AndroidManifest.xml",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QA_NAV",
+      "line": 9,
+      "lineSha256": "639ee7885900904b38e8d3987b427e87e14f0dffca2a8814acf7c4d5c6899d73"
+    },
+    {
+      "path": "src/android/softPOS/app/src/debug/AndroidManifest.xml",
+      "category": "QA_PATH_OR_RECEIVER",
+      "identifier": "QA_NAV",
+      "line": 9,
+      "lineSha256": "639ee7885900904b38e8d3987b427e87e14f0dffca2a8814acf7c4d5c6899d73"
+    },
+    {
+      "path": "src/android/softPOS/app/src/debug/java/com/beamio/app/qa/QaNavPolicy.kt",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QA_NAV",
+      "line": 6,
+      "lineSha256": "46a841e6be9e9a5df94d41326d4503a59e85e6a744275d88e1124c9e8785fef0"
+    },
+    {
+      "path": "src/android/softPOS/app/src/debug/java/com/beamio/app/qa/QaNavPolicy.kt",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QaNavPolicy",
+      "line": 10,
+      "lineSha256": "d0f34d614388c3c11cf7539ff07d1cd94ef1f39cc4f77c34bfec849cecbde1de"
+    },
+    {
+      "path": "src/android/softPOS/app/src/debug/java/com/beamio/app/qa/QaNavPolicy.kt",
+      "category": "QA_PATH_OR_RECEIVER",
+      "identifier": "QA_NAV",
+      "line": 6,
+      "lineSha256": "46a841e6be9e9a5df94d41326d4503a59e85e6a744275d88e1124c9e8785fef0"
+    },
+    {
+      "path": "src/android/softPOS/app/src/debug/java/com/beamio/app/qa/QaNavReceiver.kt",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QA_NAV",
+      "line": 10,
+      "lineSha256": "f5421635861f7ef5d6941b8d9f4f934982f9c0ca3fd42b186b059982d40c657e"
+    },
+    {
+      "path": "src/android/softPOS/app/src/debug/java/com/beamio/app/qa/QaNavReceiver.kt",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QaNavPolicy",
+      "line": 12,
+      "lineSha256": "31d2076ea485a291cd931534540bbdaaca7ced00231941318bae9b55ff62db69"
+    },
+    {
+      "path": "src/android/softPOS/app/src/debug/java/com/beamio/app/qa/QaNavReceiver.kt",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QaNavReceiver",
+      "line": 14,
+      "lineSha256": "96bcce9f298a938b2d7398316fb55ec755c0947c082992806c34d400bed6428d"
+    },
+    {
+      "path": "src/android/softPOS/app/src/debug/java/com/beamio/app/qa/QaNavReceiver.kt",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QaNavPolicy",
+      "line": 16,
+      "lineSha256": "2f1a8c60fadb7520e622a16b9d6c06d0c2e928ca54f591c1a02adfa8bd88fd76"
+    },
+    {
+      "path": "src/android/softPOS/app/src/debug/java/com/beamio/app/qa/QaNavReceiver.kt",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QaNavPolicy",
+      "line": 17,
+      "lineSha256": "f04b123cd9d75a4ba2dd895e0b702646503b3e0a5ad3638b8d2fe173f7e91f3c"
+    },
+    {
+      "path": "src/android/softPOS/app/src/debug/java/com/beamio/app/qa/QaNavReceiver.kt",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QA_NAV",
+      "line": 18,
+      "lineSha256": "caf15489cf95d86f760cda8eef322ef9f23da960c4e11578e005483ff3c55d71"
+    },
+    {
+      "path": "src/android/softPOS/app/src/debug/java/com/beamio/app/qa/QaNavReceiver.kt",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QaNavPolicy",
+      "line": 20,
+      "lineSha256": "e98359857068cd64841040524c19a3ae2c2116cf58f1207a9b7ef915479df975"
+    },
+    {
+      "path": "src/android/softPOS/app/src/debug/java/com/beamio/app/qa/QaNavReceiver.kt",
+      "category": "QA_PATH_OR_RECEIVER",
+      "identifier": "BroadcastReceiver",
+      "line": 3,
+      "lineSha256": "299a6a69fe63f9621c9a62c33ebf8820546be80c6e724e6253918de0ee095b56"
+    },
+    {
+      "path": "src/android/softPOS/app/src/debug/java/com/beamio/app/qa/QaNavReceiver.kt",
+      "category": "QA_PATH_OR_RECEIVER",
+      "identifier": "QA_NAV",
+      "line": 10,
+      "lineSha256": "f5421635861f7ef5d6941b8d9f4f934982f9c0ca3fd42b186b059982d40c657e"
+    },
+    {
+      "path": "src/android/softPOS/app/src/debug/java/com/beamio/app/qa/QaNavReceiver.kt",
+      "category": "QA_PATH_OR_RECEIVER",
+      "identifier": "BroadcastReceiver",
+      "line": 14,
+      "lineSha256": "96bcce9f298a938b2d7398316fb55ec755c0947c082992806c34d400bed6428d"
+    },
+    {
+      "path": "src/android/softPOS/app/src/debug/java/com/beamio/app/qa/QaNavReceiver.kt",
+      "category": "QA_PATH_OR_RECEIVER",
+      "identifier": "QA_NAV",
+      "line": 18,
+      "lineSha256": "caf15489cf95d86f760cda8eef322ef9f23da960c4e11578e005483ff3c55d71"
+    },
+    {
+      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/MainActivity.kt",
+      "category": "QA_IDENTIFIER",
+      "identifier": "qaLog",
+      "line": 95,
+      "lineSha256": "1af7e966df0540ae8d7faac4a7dee283e87435997693d193330a215b00124f30"
+    },
+    {
+      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/MainActivity.kt",
+      "category": "QA_IDENTIFIER",
+      "identifier": "qaLog",
+      "line": 1007,
+      "lineSha256": "c6ef0f8d3f6e27774cf9ff16e0678bb004c4d56f5b42e30fcf1220d9868c8dc8"
+    },
+    {
+      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/MainActivity.kt",
+      "category": "QA_IDENTIFIER",
+      "identifier": "qaLog",
+      "line": 1026,
+      "lineSha256": "80b11a269a15a342be7bf31d0a5de39104206d7fd048a63a0a3d9c1ea14b847d"
+    },
+    {
+      "path": "src/android/softPOS/app/src/testDebug/java/com/beamio/app/qa/QaNavPolicyTest.kt",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QaNavPolicyTest",
+      "line": 7,
+      "lineSha256": "51d8d6d4746d45277882af2c11e249112a42f722819134e8f9b0f3cd00e4dcb0"
+    },
+    {
+      "path": "src/android/softPOS/app/src/testDebug/java/com/beamio/app/qa/QaNavPolicyTest.kt",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QaNavPolicy",
+      "line": 9,
+      "lineSha256": "104335827fc17d19333a88d970b59a5d22ef37d2bbe2b578b0204acc5d86ef25"
+    },
+    {
+      "path": "src/android/softPOS/app/src/testDebug/java/com/beamio/app/qa/QaNavPolicyTest.kt",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QaNavPolicy",
+      "line": 10,
+      "lineSha256": "fd908dca389a747d10342c136d8a82236ef74e25e594b5c170f727d4e58844ac"
+    },
+    {
+      "path": "src/android/softPOS/app/src/testDebug/java/com/beamio/app/qa/QaNavPolicyTest.kt",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QaNavPolicy",
+      "line": 15,
+      "lineSha256": "6b748f99f09f5dd01366010bc6b5e26fd6f623bcb9c3382d4d60666c12b04a7e"
+    },
+    {
+      "path": "src/android/softPOS/app/src/testDebug/java/com/beamio/app/qa/QaNavPolicyTest.kt",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QaNavPolicy",
+      "line": 16,
+      "lineSha256": "9594b02c13177b8de4b1efa363b8173fb1506e8f5f9dcc3299f105e66d0502e4"
+    },
+    {
+      "path": "src/android/softPOS/app/src/testDebug/java/com/beamio/app/qa/QaNavPolicyTest.kt",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QaNavPolicy",
+      "line": 17,
+      "lineSha256": "7b53bb73f97f1db93dbab8a0d2e6c2924302eb5a00a6a78cab336c9dc03efa90"
+    },
+    {
+      "path": "src/android/softPOS/app/src/testDebug/java/com/beamio/app/qa/QaNavPolicyTest.kt",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QaNavPolicy",
+      "line": 23,
+      "lineSha256": "377cba0c7bd6ecd2d73a30e696eba8ea4f2054940a0353d56c2d0352681cfc5b"
+    },
+    {
+      "path": "src/android/softPOS/app/src/testDebug/java/com/beamio/app/qa/QaNavPolicyTest.kt",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QaNavPolicy",
+      "line": 24,
+      "lineSha256": "eb433f98e4a3e9be59f1ac476262878b93e8ab1ff4c181786108dad6c2fc06cd"
+    },
+    {
+      "path": "src/android/softPOS/app/src/testDebug/java/com/beamio/app/qa/QaNavPolicyTest.kt",
+      "category": "RETIRED_DOMAIN_URL",
+      "identifier": "https://BEAMIO.APP/",
+      "line": 23,
+      "lineSha256": "377cba0c7bd6ecd2d73a30e696eba8ea4f2054940a0353d56c2d0352681cfc5b"
+    },
+    {
+      "path": "src/android/softPOS/app/src/testDebug/java/com/beamio/app/qa/QaNavPolicyTest.kt",
+      "category": "RETIRED_DOMAIN_URL",
+      "identifier": "https://BEAMIO.APP/",
+      "line": 24,
+      "lineSha256": "eb433f98e4a3e9be59f1ac476262878b93e8ab1ff4c181786108dad6c2fc06cd"
+    },
+    {
+      "path": "src/android/softPOS/app/src/testDebug/java/com/beamio/app/qa/QaNavPolicyTest.kt",
+      "category": "RETIRED_DOMAIN_URL",
+      "identifier": "https://cashtrees.beamio.app/",
+      "line": 32,
+      "lineSha256": "c5cd719d369bca6a574784a5141fd7c291e5c36070c401f5287479b99d2aae35"
+    },
+    {
+      "path": "src/android/softPOS/app/src/testDebug/java/com/beamio/app/qa/QaNavPolicyTest.kt",
+      "category": "RETIRED_DOMAIN_URL",
+      "identifier": "https://biz.beamio.app/",
+      "line": 33,
+      "lineSha256": "378fb7259618d4c4dcd2e6806d7e59d1494a59d4f8b482291ced78ff65f39464"
+    },
+    {
+      "path": "src/android/softPOS/app/src/testDebug/java/com/beamio/app/qa/QaNavPolicyTest.kt",
+      "category": "RETIRED_DOMAIN_URL",
+      "identifier": "http://beamio.app/",
+      "line": 45,
+      "lineSha256": "834a6819017ccbff7ad50312ca9d75b3730f9450cf218ad0347fcfed2e01d715"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/CashTrees_iOSApp.swift",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QaNavTrigger",
+      "line": 85,
+      "lineSha256": "ad53ad29c65f5fd337e7385a0ba2bfedd098c11e3d923b43c5d82726ecde8c12"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/ContentView.swift",
+      "category": "QA_IDENTIFIER",
+      "identifier": "qaNavObserver",
+      "line": 249,
+      "lineSha256": "07fd4c7c2a9ad96eebf864a460429fdcee893b6dd9240b8b4833cfe568b3c114"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/ContentView.swift",
+      "category": "QA_IDENTIFIER",
+      "identifier": "qaNavObserver",
+      "line": 267,
+      "lineSha256": "38d1d4c4fc091c6b011fe6e6a29c4b67b227e2c391bb13d0d91e71dea3908b50"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/ContentView.swift",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QaNavTrigger",
+      "line": 268,
+      "lineSha256": "e587acefd1ffbef66a02cddf469234df101807523307ee3111831bed3116a333"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/ContentView.swift",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QaNavTrigger",
+      "line": 379,
+      "lineSha256": "fa23fd9c9fee7ed7c711e0e2fb6420c9393fe845add6227bbbc0f8acbdeba76c"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/ContentView.swift",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QaNavTrigger",
+      "line": 408,
+      "lineSha256": "770f8fd1a6cf3149c7ed6487575937ded656bedc607ca805b4f1409b13480de5"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/QaNavTrigger.swift",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QaNavTrigger",
+      "line": 2,
+      "lineSha256": "7e887a09801a0cda7c2384ad16adf5634c0343de780d6a2cf8677b0bd6df26ae"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/QaNavTrigger.swift",
+      "category": "QA_IDENTIFIER",
+      "identifier": "QaNavTrigger",
+      "line": 15,
+      "lineSha256": "6c29aebd26c9353fa3f02de8cecb44067463fda45db5a836365ad76de6d1a458"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/QaNavTrigger.swift",
+      "category": "QA_IDENTIFIER",
+      "identifier": "BeamioQaNavRequested",
+      "line": 16,
+      "lineSha256": "08cba114bb98f5996b4f134b65a13d0aaab981ae4e1f93aeed75dc7c76ada72a"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/QaNavTrigger.swift",
+      "category": "QA_IDENTIFIER",
+      "identifier": "qaNavURL",
+      "line": 39,
+      "lineSha256": "eb91eae34501187d1f991f660b8e06b0d833f4a7e520e9e5247a72ae45d43eba"
+    },
+    {
+      "path": "src/iOS/softPOS/softPOS/QaNavTrigger.swift",
+      "category": "QA_IDENTIFIER",
+      "identifier": "qaNavURL",
+      "line": 57,
+      "lineSha256": "d7b5cec2f7fc8591cb5221c1a99474f7708efabb4ee031dd83fbb2e5de0bac77"
+    }
+  ]
+}
