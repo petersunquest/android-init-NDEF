@@ -6,7 +6,7 @@ import path from 'node:path';
 
 export const START_COMMIT = '4bb05fd36e38e4a8bdb54f0c3895e504b7e1e98f';
 export const EXPECTED_LIST_SHA256 = 'e6a6a01b151c2e8198d95667ac8af71e17de25762e0b6ec8ffee48dcbd5a22bd';
-export const EXPECTED_GUARD_SHA256 = '2ee6ab8aab4bd68f9be42165669f2ce4ba91f5b7033ad612358de20f07b3dc88';
+export const EXPECTED_GUARD_SHA256 = '105a7e9d5f2106db20d70e018ff5d657fe707e94aab007f9054a23ae69ca3d22';
 
 export function sha256(bytes) {
   return createHash('sha256').update(bytes).digest('hex');

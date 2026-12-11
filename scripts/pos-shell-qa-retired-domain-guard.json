@@ -293,7 +293,7 @@
     },
     {
       "path": "src/iOS/softPOS/CashTrees_iOSTests/BeamioHostPolicyTests.swift",
-      "line": 67,
+      "line": 78,
       "lineSha256": "90bb9b985ddd17146d98c99a7159240d62b5d59e50b1993088f6d81d6294f6ef",
       "count": 1,
       "role": "TEST",
@@ -389,7 +389,7 @@
     },
     {
       "path": "src/iOS/softPOS/softPOS/BeamioHostPolicy.swift",
-      "line": 48,
+      "line": 57,
       "lineSha256": "455d311f16b4a3295ccad2102ec5125622e1f1873f5181a0735ca9f24e46f6b1",
       "count": 1,
       "role": "MAP_LOCAL",
@@ -413,7 +413,7 @@
     },
     {
       "path": "src/iOS/softPOS/softPOS/BeamioHostPolicy.swift",
-      "line": 55,
+      "line": 37,
       "lineSha256": "cfc41073ea2fb997499bf4dad3ecc2d09c2739ada1e908b8a5cae652d9aeef7f",
       "count": 2,
       "role": "CANCEL",
