@@ -7,6 +7,6 @@ Beamio POS now ships POS PWA 0.1.10 in the app, so Workspace shows the version o
 
 • Bundled POS 0.1.10 (Workspace version on screen)
 • Terminal permission requests reach the merchant mailbox reliably
-• Embedded update still downloads newer POS builds from pos.beamio.app
+• Embedded update still downloads newer POS builds from pos.beamio.ca
 
 Thank you for using Beamio POS.

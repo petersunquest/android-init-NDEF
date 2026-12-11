@@ -55,7 +55,6 @@ Copy from play-console/release-notes-en-CA.txt (body only, skip comment lines).
 
 ## Release notes — version 1.0.4 (example)
 
-• Official Beamio consumer app for Android (com.beamio.app)
 • Home screen name and icon aligned with Beamio brand
 • NFC support for linking your physical Beamio card
 • Improved speed and stability
