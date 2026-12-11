@@ -902,7 +902,6 @@ class MainActivity : ComponentActivity() {
 
     /**
      * 主框架导航：拦截会被 NDEF 写入的 beamio SUN URL，防止 WebView 或外链拾取后跳出到系统浏览器。
-     * [cashtrees.beamio.app] 为 PWA 宿主，必须放行。
      */
     /**
      * Consumer Beamio pages (beamio.app / beamio.ca and www., any path that is not /pos) must never
@@ -921,7 +920,6 @@ class MainActivity : ComponentActivity() {
         val host = u.host?.lowercase().orEmpty()
         // Legacy beamio.app SUN/NDEF payloads on existing tags must be intercepted too (no request is made).
         if (!host.contains("beamio.ca") && !host.contains("beamio.app")) return false
-        if (host.contains("cashtrees.beamio.app")) return false
         if (host.contains("pos.beamio.ca") || host.contains("pos.beamio.app")) return false
         val path = u.path?.lowercase().orEmpty()
         if (path.contains("/api/sun") || path.contains("/sun")) return true
