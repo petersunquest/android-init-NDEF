@@ -63,9 +63,7 @@
     "exactlyOnePerShell": true
   },
   "domainPackageAllowlist": [
-    "com.beamio.app",
-    "com.beamio.app.qa",
-    "com.beamio.app.pos.qa"
+    "com.beamio.app"
   ],
   "pathRules": [
     { "id": "QA_PATH_OR_RECEIVER", "regex": "(?:^|/)(?:qa|testdebug|debug)(?:/|$)", "flags": "i", "description": "QA-only source sets and directories; one finding per file." }
@@ -85,9 +83,7 @@
     "needle": "beamio.app",
     "description": "Any retired domain occurrence is blocked unless it is exactly an allowlisted package identifier.",
     "packageAllowlist": [
-      "com.beamio.app",
-      "com.beamio.app.qa",
-      "com.beamio.app.pos.qa"
+      "com.beamio.app"
     ]
   }
 }

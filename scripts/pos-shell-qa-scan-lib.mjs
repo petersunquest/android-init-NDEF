@@ -5,8 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 
 export const START_COMMIT = '4bb05fd36e38e4a8bdb54f0c3895e504b7e1e98f';
-export const EXPECTED_LIST_SHA256 = '0c01a7121c19be64bbb82d233d560c028a22e446ef68430133ea2a62134638e3';
-export const EXPECTED_GUARD_SHA256 = 'ead8b3165d2f97cbca94c482931c9dafd5a99acea330dbbdbd376180c483ede4';
+export const EXPECTED_LIST_SHA256 = 'e6a6a01b151c2e8198d95667ac8af71e17de25762e0b6ec8ffee48dcbd5a22bd';
+export const EXPECTED_GUARD_SHA256 = '2ee6ab8aab4bd68f9be42165669f2ce4ba91f5b7033ad612358de20f07b3dc88';
 
 export function sha256(bytes) {
   return createHash('sha256').update(bytes).digest('hex');
@@ -14,10 +14,6 @@ export function sha256(bytes) {
 
 export function relative(root, full) {
   return path.relative(root, full).split(path.sep).join('/');
-}
-
-export function baselineKey(item) {
-  return sha256([item.path, item.category, item.identifier, item.lineSha256].join('\0'));
 }
 
 export function readPinnedList(listPath) {

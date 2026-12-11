@@ -93,15 +93,7 @@
     },
     {
       "path": "src/android/softPOS/app/src/main/java/com/beamio/app/MainActivity.kt",
-      "line": 929,
-      "lineSha256": "99ce1c8d7b201646fb30d313e42fbfd1ccdbeadf255118349aa390425b71e5d7",
-      "count": 1,
-      "role": "COMMENT",
-      "reason": "注释说明 CashTrees SUN/NDEF 的导航意图；注释不执行网络操作，运行时仍由本地映射或取消策略处理。"
-    },
-    {
-      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/MainActivity.kt",
-      "line": 932,
+      "line": 907,
       "lineSha256": "e4f69d0b49285f911af92f0251225a81fbf368b67b77c73ff46bce3320e3ab7a",
       "count": 1,
       "role": "COMMENT",
@@ -109,7 +101,7 @@
     },
     {
       "path": "src/android/softPOS/app/src/main/java/com/beamio/app/MainActivity.kt",
-      "line": 933,
+      "line": 908,
       "lineSha256": "dd38e97820b1606cb8dcc0ce8a1c6073149ea4654cd6d1a536e817dfb5fa8152",
       "count": 1,
       "role": "COMMENT",
@@ -117,7 +109,7 @@
     },
     {
       "path": "src/android/softPOS/app/src/main/java/com/beamio/app/MainActivity.kt",
-      "line": 946,
+      "line": 921,
       "lineSha256": "011ad63021a3672853e253a0b38e4bbec050cfa14e34fee1e0923e422f9cf850",
       "count": 1,
       "role": "COMMENT",
@@ -125,7 +117,7 @@
     },
     {
       "path": "src/android/softPOS/app/src/main/java/com/beamio/app/MainActivity.kt",
-      "line": 947,
+      "line": 922,
       "lineSha256": "05e06e079e208e14d025efb7a7b222d05c2a260f78abbc7d10fd88cec141f11d",
       "count": 1,
       "role": "CANCEL",
@@ -133,15 +125,7 @@
     },
     {
       "path": "src/android/softPOS/app/src/main/java/com/beamio/app/MainActivity.kt",
-      "line": 948,
-      "lineSha256": "ed015f884d94e5d4ac10915a69cebf4bc2a2c16245f0e9d9fcf58c1f88e4397b",
-      "count": 1,
-      "role": "CANCEL",
-      "reason": "仅排除 CashTrees 主机的 NDEF 特定判断；通用旧域主机策略随后在本地映射或取消。"
-    },
-    {
-      "path": "src/android/softPOS/app/src/main/java/com/beamio/app/MainActivity.kt",
-      "line": 949,
+      "line": 923,
       "lineSha256": "39d688aaca96f7bea1ca1cfe1804eb33f398263993019ca57f545819a2778e73",
       "count": 1,
       "role": "CANCEL",
@@ -149,7 +133,7 @@
     },
     {
       "path": "src/android/softPOS/app/src/main/java/com/beamio/app/MainActivity.kt",
-      "line": 985,
+      "line": 959,
       "lineSha256": "28a7f6d3a314c5e34aeaaa1ce5fb9adaaad3a21b84cb5b3e73af768885d6188f",
       "count": 1,
       "role": "COMMENT",
