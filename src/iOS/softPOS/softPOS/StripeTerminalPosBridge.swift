@@ -165,7 +165,10 @@ final class StripeTerminalPosBridge: NSObject, ConnectionTokenProvider, Discover
         if readerMode == "external_reader" {
             discoverExternalReader(generation)
         } else {
-            discoverTapToPay(generation)
+            // The proximity-reader.payment.acceptance entitlement is not included in any build
+            // (store approval required). Tap to Pay discovery is never called; fail closed with a clear error.
+            fail(code: "reader_unavailable", message: "Tap to Pay is not available in this build. Use an external card reader.")
+            operationGeneration += 1
         }
     }
 
