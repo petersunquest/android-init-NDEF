@@ -382,6 +382,13 @@ final class CashTreesWebCoordinator: NSObject, WKNavigationDelegate, WKUIDelegat
                 break
             }
         }
+        // 子帧旧域导航在本地取消，与 Android shouldInterceptRequest 的处理保持一致。
+        if !(navigationAction.targetFrame?.isMainFrame ?? false),
+           let host = url.host,
+           BeamioHostPolicy.isLegacyHost(host) {
+            decisionHandler(.cancel)
+            return
+        }
         decisionHandler(.allow)
     }
 

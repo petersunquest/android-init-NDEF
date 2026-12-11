@@ -31,6 +31,15 @@ nonisolated enum BeamioHostPolicy {
 
     private static let bypassPrefixes = ["/api", "/og", "/metadata"]
 
+    static func isLegacyHost(_ rawHost: String) -> Bool {
+        let host = rawHost.lowercased()
+        let legacyHost = host.hasSuffix(".") ? String(host.dropLast()) : host
+        if legacyHost == "beamio.app" || legacyHost.hasSuffix(".beamio.app") {
+            return true
+        }
+        return false
+    }
+
     static func isPosPath(_ path: String) -> Bool {
         path == "/pos" || path == "/pos/" || path.hasPrefix("/pos/")
     }
@@ -51,8 +60,7 @@ nonisolated enum BeamioHostPolicy {
         if host == "pos.beamio.ca" || host == "pos.conet.network" {
             return isBypassPath(path) ? .pass : .mapLocal
         }
-        let legacyHost = host.hasSuffix(".") ? String(host.dropLast()) : host
-        if legacyHost == "beamio.app" || legacyHost.hasSuffix(".beamio.app") {
+        if isLegacyHost(host) {
             return .cancel
         }
         return .pass

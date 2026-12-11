@@ -45,6 +45,17 @@ struct BeamioHostPolicyTests {
         #expect(BeamioHostPolicy.decide(host: "pos.conet.network", path: "/pos") == .mapLocal)
     }
 
+    @Test func legacyHostPredicateNormalizesCaseAndTrailingDot() {
+        for host in BeamioHostPolicy.legacyHosts {
+            #expect(BeamioHostPolicy.isLegacyHost(host))
+            #expect(BeamioHostPolicy.isLegacyHost(host.uppercased()))
+            #expect(BeamioHostPolicy.isLegacyHost(host + "."))
+        }
+        #expect(!BeamioHostPolicy.isLegacyHost("pos.beamio.ca"))
+        #expect(!BeamioHostPolicy.isLegacyHost("beamio.ca"))
+        #expect(!BeamioHostPolicy.isLegacyHost("example.com"))
+    }
+
     @Test func newPosHostIsMappedLocally() {
         #expect(BeamioHostPolicy.decide(host: "pos.beamio.ca", path: "/") == .mapLocal)
         #expect(BeamioHostPolicy.decide(host: "pos.beamio.ca", path: "/api/getOracle") == .pass)
