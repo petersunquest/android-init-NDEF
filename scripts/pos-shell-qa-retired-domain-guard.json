@@ -309,7 +309,7 @@
     },
     {
       "path": "src/iOS/softPOS/CashTrees_iOSTests/BeamioHostPolicyTests.swift",
-      "line": 54,
+      "line": 67,
       "lineSha256": "90bb9b985ddd17146d98c99a7159240d62b5d59e50b1993088f6d81d6294f6ef",
       "count": 1,
       "role": "TEST",
@@ -428,12 +428,84 @@
       "reason": "仅筛选 NDEF 主框架候选；命中 SUN 路径/查询会取消，未命中时后续主框架策略仍映射或取消旧域。"
     },
     {
+      "path": "src/iOS/softPOS/softPOS/BeamioHostPolicy.swift",
+      "line": 55,
+      "lineSha256": "cfc41073ea2fb997499bf4dad3ecc2d09c2739ada1e908b8a5cae652d9aeef7f",
+      "count": 2,
+      "role": "CANCEL",
+      "reason": "P46（Peter 2026-12-11T16:48:15Z 裁定），源自修复提交 32399e0f；旧域拒绝兜底在 legacyHost 命中旧域时取消导航，不发旧域请求。"
+    },
+    {
       "path": "src/iOS/softPOS/softPOS/ContentView.swift",
-      "line": 388,
-      "lineSha256": "6c64642e46e23b318eaa6b909e104f2afc2ec149be2b07f4c9c98c7595400f53",
+      "line": 170,
+      "lineSha256": "5a0b173cc19af232639a0cd41cca5927257b700edaa50dabf9139643a5dea217",
       "count": 1,
-      "role": "COMMENT",
-      "reason": "注释说明旧域请求不交给 WebKit；实际代码在下方对旧域执行 cancel 或内嵌 URL 加载。"
+      "role": "CANCEL",
+      "reason": "P46（Peter 2026-12-11T16:48:15Z 裁定），源自修复提交 32399e0f；NDEF 主机白名单改写排除消费者旧主机后，由旧域策略接管并阻断网络导航。"
+    },
+    {
+      "path": "src/iOS/softPOS/CashTrees_iOSTests/BeamioHostPolicyTests.swift",
+      "line": 36,
+      "lineSha256": "dbb284c348cfae9b15ba9d9d1af164e5025638b01a840b290a55face29a704de",
+      "count": 2,
+      "role": "TEST",
+      "reason": "P46（Peter 2026-12-11T16:48:15Z 裁定），源自修复提交 32399e0f；旧域拒绝策略单测断言旧域或旁路主机被取消，测试不发出网络请求。"
+    },
+    {
+      "path": "src/iOS/softPOS/CashTrees_iOSTests/BeamioHostPolicyTests.swift",
+      "line": 37,
+      "lineSha256": "49757fe446656e242ce34e707009e8bfc58bc836eb01ba16179d6707df9e3b2a",
+      "count": 1,
+      "role": "TEST",
+      "reason": "P46（Peter 2026-12-11T16:48:15Z 裁定），源自修复提交 32399e0f；旧域拒绝策略单测断言旧域或旁路主机被取消，测试不发出网络请求。"
+    },
+    {
+      "path": "src/iOS/softPOS/CashTrees_iOSTests/BeamioHostPolicyTests.swift",
+      "line": 38,
+      "lineSha256": "6c9b1f78f7537fb890a191081ce70b5155fb9aea744327cc84dbdbbcd4b69a00",
+      "count": 2,
+      "role": "TEST",
+      "reason": "P46（Peter 2026-12-11T16:48:15Z 裁定），源自修复提交 32399e0f；旧域拒绝策略单测断言旧域或旁路主机被取消，测试不发出网络请求。"
+    },
+    {
+      "path": "src/iOS/softPOS/CashTrees_iOSTests/BeamioHostPolicyTests.swift",
+      "line": 39,
+      "lineSha256": "f9c63dcece618ac6e7a5c85f9f3aa2174c64b4f0f2b3f2660b349814d3f87868",
+      "count": 1,
+      "role": "TEST",
+      "reason": "P46（Peter 2026-12-11T16:48:15Z 裁定），源自修复提交 32399e0f；旧域拒绝策略单测断言旧域或旁路主机被取消，测试不发出网络请求。"
+    },
+    {
+      "path": "src/iOS/softPOS/CashTrees_iOSTests/BeamioHostPolicyTests.swift",
+      "line": 40,
+      "lineSha256": "d446f7c754affc43422a1842a0a226543072a346db0eb9a88ec0da1b55236596",
+      "count": 2,
+      "role": "TEST",
+      "reason": "P46（Peter 2026-12-11T16:48:15Z 裁定），源自修复提交 32399e0f；旧域拒绝策略单测断言旧域或旁路主机被取消，测试不发出网络请求。"
+    },
+    {
+      "path": "src/iOS/softPOS/CashTrees_iOSTests/BeamioHostPolicyTests.swift",
+      "line": 41,
+      "lineSha256": "a5d6992b1a63034508c5a333930a7c7f54a539ecac915dd9578b9976dd139ec2",
+      "count": 1,
+      "role": "TEST",
+      "reason": "P46（Peter 2026-12-11T16:48:15Z 裁定），源自修复提交 32399e0f；旧域拒绝策略单测断言旧域或旁路主机被取消，测试不发出网络请求。"
+    },
+    {
+      "path": "src/iOS/softPOS/CashTrees_iOSTests/BeamioHostPolicyTests.swift",
+      "line": 42,
+      "lineSha256": "13cd11d9114888a096141af84583b068c431c47cfd622fe8c2e13472a1f44a5c",
+      "count": 1,
+      "role": "TEST",
+      "reason": "P46（Peter 2026-12-11T16:48:15Z 裁定），源自修复提交 32399e0f；旧域拒绝策略单测断言旧域或旁路主机被取消，测试不发出网络请求。"
+    },
+    {
+      "path": "src/iOS/softPOS/CashTrees_iOSTests/BeamioHostPolicyTests.swift",
+      "line": 43,
+      "lineSha256": "9b9382e3906ec894ea1748caf5cfa1b34cefa7684987863356cd0e7e1701171f",
+      "count": 1,
+      "role": "TEST",
+      "reason": "P46（Peter 2026-12-11T16:48:15Z 裁定），源自修复提交 32399e0f；旧域拒绝策略单测断言旧域或旁路主机被取消，测试不发出网络请求。"
     }
   ]
 }

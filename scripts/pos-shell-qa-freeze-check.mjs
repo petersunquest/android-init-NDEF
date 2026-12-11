@@ -17,7 +17,7 @@ import {
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const defaultRoot = path.resolve(scriptDir, '..');
-const EXPECTED_SCAN_LIBRARY_SHA256 = '59e829a4a74cdba90f2f9f7474b281fd026036d05a2bdb7a6c09aad8d831d2f4';
+const EXPECTED_SCAN_LIBRARY_SHA256 = '03def8265ce0d7b2e1f9ab45db6a5dea59ea00fbcff393a791795eac98713987';
 const oneTimeRegeneration = '第二次一次性重生成，经总协调 11:55Z 准；此后只准减';
 const regenerationHistory = [
   { approvedAt: '2026-12-11T10:37Z', fromEntries: 44, toEntries: 82 },
@@ -298,8 +298,6 @@ const ALLOWLIST_KEYS = [
   "11bab31a592490e1768d29b57195049971162969434eb872dca1b0cf72799d6f",
   "25950af686eaab204645ad385ff40ae87c7e2987a01282fb8c0e18d9242054bd",
   "9413c28b0fd9ed38605d8374eb52974075caf1b61e0ac45780eb2aeb149ba925",
-  "23f7859f50f5ac8e3dd08977d19572e0c4dd6f5d70bdefb2e3eb759c01c4c48d",
-  "23f7859f50f5ac8e3dd08977d19572e0c4dd6f5d70bdefb2e3eb759c01c4c48d",
   "e8534a767c1680d51a26bc58b1b352314f9df76ef7018a6987b1dc5a30f5f102",
   "90b4e5395e3e6d9a5c8868b06ba20d9cddf7047de548979c1181a5dc08a01eb8",
   "542c9a3c7346654767b2c5664e0f24042d724ddb754e5dd3edbe37dfd0ae828f",

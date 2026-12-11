@@ -2,9 +2,9 @@
   "schemaVersion": 3,
   "ruleVersion": {
     "identifierListSha256": "0c01a7121c19be64bbb82d233d560c028a22e446ef68430133ea2a62134638e3",
-    "retiredDomainGuardSha256": "3ba0f6f0651afea9f85b2d427153971a86a5f46d134e14ff83e6825dcfc63c66",
-    "checkerSha256": "f67ccde2f1c018a55500f426dc79d4be6b3afa642ed4965d4be24ea476ee429c",
-    "scanLibrarySha256": "59e829a4a74cdba90f2f9f7474b281fd026036d05a2bdb7a6c09aad8d831d2f4"
+    "retiredDomainGuardSha256": "ead8b3165d2f97cbca94c482931c9dafd5a99acea330dbbdbd376180c483ede4",
+    "checkerSha256": "2a8e004acc94883a7bd234c23fc7085aeb7640ecb089b0292962cd4e43aebd79",
+    "scanLibrarySha256": "03def8265ce0d7b2e1f9ab45db6a5dea59ea00fbcff393a791795eac98713987"
   },
   "generatedFromCommit": "4bb05fd36e38e4a8bdb54f0c3895e504b7e1e98f",
   "oneTimeRegeneration": "第二次一次性重生成，经总协调 11:55Z 准；此后只准减",
@@ -1381,10 +1381,6 @@
       "note": "应用 ID，非域名，守则明示不改"
     },
     {
-      "key": "23f7859f50f5ac8e3dd08977d19572e0c4dd6f5d70bdefb2e3eb759c01c4c48d",
-      "note": "P46 待 Peter 裁定，甲案落地即删"
-    },
-    {
       "key": "24c04e2b1fb180cb985c6d45d2ec59dde5343fd6776b3cbd2cc88050320de2bc",
       "note": "既有点因 M2 新增 android:name .qa. 规则重键，原行未变，非新增 QA 代码"
     }
@@ -1879,20 +1875,6 @@
       "identifier": "QaNavTrigger",
       "line": 408,
       "lineSha256": "770f8fd1a6cf3149c7ed6487575937ded656bedc607ca805b4f1409b13480de5"
-    },
-    {
-      "path": "src/iOS/softPOS/softPOS/ContentView.swift",
-      "category": "RETIRED_DOMAIN",
-      "identifier": "beamio.app",
-      "line": 170,
-      "lineSha256": "820607d9a65e184da1511fe8a26dd2d196fd1d354714fab6ced9c82b97eb71bc"
-    },
-    {
-      "path": "src/iOS/softPOS/softPOS/ContentView.swift",
-      "category": "RETIRED_DOMAIN",
-      "identifier": "beamio.app",
-      "line": 170,
-      "lineSha256": "820607d9a65e184da1511fe8a26dd2d196fd1d354714fab6ced9c82b97eb71bc"
     },
     {
       "path": "src/iOS/softPOS/softPOS/QaNavTrigger.swift",
