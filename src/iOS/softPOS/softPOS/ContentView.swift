@@ -167,7 +167,7 @@ private func shouldBlockBeamioNdefTopLevelNavigation(_ url: URL, isMainFrame: Bo
     guard isMainFrame else { return false }
     // Legacy beamio.app SUN/NDEF payloads on existing tags must be intercepted too (no request is made).
     guard let host = url.host?.lowercased(), host.contains("beamio.ca") || host.contains("beamio.app") else { return false }
-    if host.contains("cashtrees.beamio.app") || host.contains("pos.beamio.ca") || host.contains("pos.beamio.app") { return false }
+    if host.contains("pos.beamio.ca") || host.contains("pos.beamio.app") { return false }
     let path = url.path.lowercased()
     if path.contains("/api/sun") || path.contains("/sun") { return true }
     guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return false }
@@ -385,7 +385,7 @@ final class CashTreesWebCoordinator: NSObject, WKNavigationDelegate, WKUIDelegat
         }
         // Main-frame policy (shared with Android BeamioHostPolicy): consumer pages and unmapped legacy
         // paths are cancelled locally; POS paths on old/new POS hosts are loaded from the embedded scheme.
-        // Nothing is ever handed to WebKit for a beamio.app request.
+        // No main-frame legacy-domain navigation is ever handed to WebKit.
         if navigationAction.targetFrame?.isMainFrame ?? false {
             let decision = BeamioHostPolicy.decide(host: url.host ?? "", path: url.path)
             switch decision {

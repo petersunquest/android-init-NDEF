@@ -32,6 +32,19 @@ struct BeamioHostPolicyTests {
         #expect(BeamioHostPolicy.decide(host: "pos.beamio.app", path: "/og/x") == .cancel)
     }
 
+    @Test func unlistedLegacyBeamioAppHostsAreCancelledLocally() {
+        #expect(BeamioHostPolicy.decide(host: "cashtrees.beamio.app", path: "/") == .cancel && BeamioHostPolicy.remoteHost(for: .cancel, host: "cashtrees.beamio.app") == nil)
+        #expect(BeamioHostPolicy.decide(host: "cashtrees.beamio.app", path: "/pos") == .cancel)
+        #expect(BeamioHostPolicy.decide(host: "biz.beamio.app", path: "/") == .cancel && BeamioHostPolicy.remoteHost(for: .cancel, host: "biz.beamio.app") == nil)
+        #expect(BeamioHostPolicy.decide(host: "biz.beamio.app", path: "/pos") == .cancel)
+        #expect(BeamioHostPolicy.decide(host: "api.beamio.app", path: "/") == .cancel && BeamioHostPolicy.remoteHost(for: .cancel, host: "api.beamio.app") == nil)
+        #expect(BeamioHostPolicy.decide(host: "api.beamio.app", path: "/pos") == .cancel)
+        #expect(BeamioHostPolicy.decide(host: "CASHTREES.BEAMIO.APP", path: "/") == .cancel)
+        #expect(BeamioHostPolicy.decide(host: "biz.beamio.app.", path: "/") == .cancel)
+        #expect(BeamioHostPolicy.decide(host: "pos.beamio.ca", path: "/pos") == .mapLocal)
+        #expect(BeamioHostPolicy.decide(host: "pos.conet.network", path: "/pos") == .mapLocal)
+    }
+
     @Test func newPosHostIsMappedLocally() {
         #expect(BeamioHostPolicy.decide(host: "pos.beamio.ca", path: "/") == .mapLocal)
         #expect(BeamioHostPolicy.decide(host: "pos.beamio.ca", path: "/api/getOracle") == .pass)
