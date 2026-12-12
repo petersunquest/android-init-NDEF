@@ -91,6 +91,7 @@ async function collectStripePhysicalPayment(params: {
 		buyerEoa: params.buyerEoa,
 		amountFiat6: params.amountFiat6,
 		currency: params.currency,
+		kind: authorization.kind,
 		businessIdempotencyKey: authorization.businessIdempotencyKey,
 		posAdmin,
 		authorizationSignature,
