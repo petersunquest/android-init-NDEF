@@ -67,6 +67,7 @@ async function deployFixture() {
   const [owner, outsider] = await ethers.getSigners();
   const ownerAddr = await owner.getAddress();
   const faucet = await ethers.deployContract("BeamioUserCardFaucetModuleV1");
+  const redeem = await ethers.deployContract("BeamioUserCardRedeemModuleVNext");
   const stats = await ethers.deployContract("BeamioUserCardMembershipStatsModuleV1");
   const governance = await ethers.deployContract("BeamioUserCardGovernanceModuleV1");
   const aaFactoryAddr = ethers.getCreateAddress({ from: ownerAddr, nonce: 1000 });
@@ -74,7 +75,7 @@ async function deployFixture() {
   await ethers.provider.send("hardhat_setCode", [aaFactoryAddr, "0x600160005260206000f3"]);
   const factory = await ethers.deployContract("BeamioUserCardFactoryPaymasterV07", [
     ownerAddr,
-    await faucet.getAddress(),
+    await redeem.getAddress(),
     ownerAddr,
     ownerAddr,
     aaFactoryAddr,
@@ -104,14 +105,14 @@ async function deployFixture() {
   const paidId = await factory.nextNftId();
   await (await factory.issueTokenId(await card.getAddress(), true)).wait();
   await configure(paidId, 1_000_000n);
-  return { owner, outsider, factory, card, faucet, stats, gateway, holder, id, paidId, libraries };
+  return { owner, outsider, factory, card, faucet, redeem, stats, gateway, holder, id, paidId, libraries };
 }
 
 describe("BeamioUserCard A1 faucet routing", function () {
   this.timeout(240_000);
 
   it("preserves free FaucetClaimed fields and moves ERC1155 operator to the card", async function () {
-    const { owner, factory, card, faucet, stats, gateway, holder, id } = await deployFixture();
+    const { factory, card, faucet, gateway, holder, id } = await deployFixture();
     const cardAddr = await card.getAddress();
     const holderAddr = await holder.getAddress();
     const balanceBefore = await card.balanceOf(holderAddr, id);
@@ -137,16 +138,43 @@ describe("BeamioUserCard A1 faucet routing", function () {
     // The first free claim also issues one membership card through MembershipStatsModule.
     expect(transfers.reduce((sum: bigint, event: any) => sum + event.args.value, 0n)).to.equal(8n);
     expect((await card.balanceOf(holderAddr, id)) - balanceBefore).to.equal(8n);
-    const pointsRecipient = await (await ethers.deployContract("BeamioAccount", [await owner.getAddress()])).getAddress();
-    const pointsTx = await gateway.sendTransaction({
+  });
+
+  it("uses the card as operator for gateway redeem mint", async function () {
+    const { factory, card, redeem, gateway, holder } = await deployFixture();
+    const cardAddr = await card.getAddress();
+    const holderAddr = await holder.getAddress();
+    const redeemCode = "a1-impl2-operator-control";
+    const redeemHash = ethers.keccak256(ethers.toUtf8Bytes(redeemCode));
+    const validBefore = BigInt((await ethers.provider.getBlock("latest"))!.timestamp + 86_400);
+    const redeemCard = await ethers.getContractAt("BeamioUserCardRedeemModuleVNext", cardAddr);
+    const createData = redeemCard.interface.encodeFunctionData(
+      "createRedeem(bytes32,uint256,uint256,uint64,uint64,uint256[],uint256[])", [
+      redeemHash, 1_000_000n, 0n, 0n, validBefore, [0n], [1_000_000n],
+      ],
+    );
+    await (await gateway.sendTransaction({ to: cardAddr, data: createData })).wait();
+    const redeemTx = await gateway.sendTransaction({
       to: cardAddr,
-      data: card.interface.encodeFunctionData("mintPointsByGateway", [pointsRecipient, 1_000_000n]),
+      data: card.interface.encodeFunctionData("redeemByGateway", [redeemCode, holderAddr]),
     });
-    const pointsReceipt = await pointsTx.wait();
-    const pointsTransfer = pointsReceipt!.logs.map((log: any) => {
+    const redeemReceipt = await redeemTx.wait();
+    const pointsTransfer = redeemReceipt!.logs.map((log: any) => {
       try { return card.interface.parseLog(log); } catch { return null; }
     }).find((event: any) => event?.name === "TransferSingle" && event.args.id === 0n);
-    expect(pointsTransfer?.args.operator).to.equal(transfer?.args.operator);
+    expect(pointsTransfer?.args.operator).to.equal(cardAddr);
+    expect(pointsTransfer?.args.operator).to.not.equal(await factory.getAddress());
+  });
+
+  it("routes faucet calls through FaucetModule and MembershipStatsModule with gateway sender", async function () {
+    const { factory, card, faucet, stats, gateway, holder, id } = await deployFixture();
+    const cardAddr = await card.getAddress();
+    const holderAddr = await holder.getAddress();
+    const tx = await gateway.sendTransaction({
+      to: cardAddr,
+      data: card.interface.encodeFunctionData("faucetByGateway", [holderAddr, id, 7n]),
+    });
+    await tx.wait();
     const trace = await ethers.provider.send("debug_traceTransaction", [tx.hash, { tracer: "callTracer" }]);
     expect(ethers.getAddress(trace.from)).to.equal(await factory.getAddress());
     const frames = flattenTrace(trace);
