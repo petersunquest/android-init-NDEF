@@ -57,12 +57,6 @@ async function impersonate(address: string) {
   return ethers.getSigner(address);
 }
 
-function flattenTrace(frame: any, out: any[] = []): any[] {
-  out.push(frame);
-  for (const child of frame.calls ?? []) flattenTrace(child, out);
-  return out;
-}
-
 async function deployFixture() {
   const [owner, outsider] = await ethers.getSigners();
   const ownerAddr = await owner.getAddress();
@@ -174,14 +168,18 @@ describe("BeamioUserCard A1 faucet routing", function () {
       to: cardAddr,
       data: card.interface.encodeFunctionData("faucetByGateway", [holderAddr, id, 7n]),
     });
-    await tx.wait();
-    const trace = await ethers.provider.send("debug_traceTransaction", [tx.hash, { tracer: "callTracer" }]);
-    expect(ethers.getAddress(trace.from)).to.equal(await factory.getAddress());
-    const frames = flattenTrace(trace);
+    const receipt = await tx.wait();
+    expect(ethers.getAddress(receipt!.from)).to.equal(await factory.getAddress());
+    const trace: any = await ethers.provider.send("debug_traceTransaction", [tx.hash]);
+    const delegateCalls = (trace.structLogs ?? []).filter((entry: any) => entry.op === "DELEGATECALL");
+    const targets = new Set(delegateCalls.map((entry: any) => {
+      const target = entry.stack?.at(-2);
+      return target ? ethers.getAddress(`0x${target.slice(-40)}`) : "MISSING_STACK_TARGET";
+    }));
     const faucetAddr = await faucet.getAddress();
     const statsAddr = await stats.getAddress();
-    expect(frames.some((f) => f.type === "DELEGATECALL" && ethers.getAddress(f.to) === faucetAddr)).to.equal(true);
-    expect(frames.some((f) => f.type === "DELEGATECALL" && ethers.getAddress(f.to) === statsAddr)).to.equal(true);
+    expect(targets.has(faucetAddr)).to.equal(true);
+    expect(targets.has(statsAddr)).to.equal(true);
   });
 
   it("preserves paid-faucet event semantics and module gateway authorization", async function () {
