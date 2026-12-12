@@ -26,7 +26,7 @@ library BeamioUserCardGatewayMintLib {
     uint256 internal constant POINTS_ID = BeamioERC1155Logic.POINTS_ID;
     uint8 internal constant MODULE_GOVERNANCE = BeamioUserCardModuleKinds.GOVERNANCE;
     uint8 internal constant MODULE_MEMBERSHIP_STATS = BeamioUserCardModuleKinds.MEMBERSHIP_STATS;
-    uint8 internal constant MODULE_FAUCET = 1;
+    uint8 internal constant MODULE_FAUCET = BeamioUserCardModuleKinds.FAUCET;
     uint8 internal constant MODULE_CHARGE_REWARD = BeamioUserCardModuleKinds.CHARGE_REWARD;
 
     function _chargeRewardModule() private view returns (address module) {

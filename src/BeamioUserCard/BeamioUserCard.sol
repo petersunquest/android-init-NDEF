@@ -875,7 +875,9 @@ contract BeamioUserCard is ERC1155, Ownable, ReentrancyGuard {
     function _hasValidCard(address acct) internal view returns (bool) {
         uint256 id = activeMembershipId[acct];
         return (id >= NFT_START_ID && id < ISSUED_NFT_START_ID && balanceOf(acct, id) > 0 && !_isExpired(id));
-    }    function _membershipFlowTotals() internal view returns (uint256 issued, uint256 upgraded) {
+    }
+
+    function _membershipFlowTotals() internal view returns (uint256 issued, uint256 upgraded) {
         return (totalMembershipIssued, totalMembershipUpgraded);
     }
 
