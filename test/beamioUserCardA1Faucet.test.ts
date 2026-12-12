@@ -182,6 +182,24 @@ describe("BeamioUserCard A1 faucet routing", function () {
     expect(targets.has(statsAddr)).to.equal(true);
   });
 
+  it("outer gateway guard rejects non-gateway caller before any DELEGATECALL", async function () {
+    const { card, outsider, holder, id } = await deployFixture();
+    const cardAddr = await card.getAddress();
+    const holderAddr = await holder.getAddress();
+    const data = card.interface.encodeFunctionData("faucetByGateway", [holderAddr, id, 1n]);
+    await expect(card.connect(outsider).faucetByGateway(holderAddr, id, 1n))
+      .to.be.revertedWithCustomError(card, "UC_UnauthorizedGateway");
+    const trace: any = await ethers.provider.send("debug_traceCall", [
+      { from: await outsider.getAddress(), to: cardAddr, data },
+      "latest",
+    ]);
+    const logs = trace.structLogs ?? [];
+    const delegateCalls = logs.filter((entry: any) => entry.op === "DELEGATECALL");
+    const lastOp = logs.at(-1)?.op ?? "NONE";
+    expect(delegateCalls.length).to.equal(0);
+    expect(trace.failed === true || lastOp === "REVERT").to.equal(true);
+  });
+
   it("preserves paid-faucet event semantics and module gateway authorization", async function () {
     const { factory, card, faucet, gateway, holder, paidId, outsider } = await deployFixture();
     const holderAddr = await holder.getAddress();
