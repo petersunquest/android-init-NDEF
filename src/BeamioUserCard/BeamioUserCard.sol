@@ -48,7 +48,7 @@ contract BeamioUserCard is ERC1155, Ownable, ReentrancyGuard {
     ///      V17+: Top-up mintPointsByAdmin may pack paid+total (bit255); #13 uses paid base only.
     ///      V16+: Charge same-cycle #13 via UpdateLib on real #0 transfer (actor + referrer).
     ///      Top-up #13 via GatewayMintLib → recordTopupCumulativeStat (ratio E6; not getRewardRule(2)).
-    uint256 public constant VERSION = 21;
+    uint256 public constant VERSION = 22;
 
     // ===== Constants (no magic numbers) =====
     uint256 public constant POINTS_ID = BeamioERC1155Logic.POINTS_ID;
@@ -92,7 +92,7 @@ contract BeamioUserCard is ERC1155, Ownable, ReentrancyGuard {
     }
 
     // ===== Pricing =====
-    BeamioCurrency.CurrencyType public currency;
+    uint8 public currency;
     /// @dev 单价：每 1e6 points 的价格，货币单位 E6（与购买时 USDC 1e6 一致）
     uint256 public pointsUnitPriceInCurrencyE6;
     /// @dev 0 = top-up tier; 1 = balance-align; 2 = points-transfer upgrade path (MembershipStats).
@@ -222,7 +222,7 @@ contract BeamioUserCard is ERC1155, Ownable, ReentrancyGuard {
     ///      BeaconProxy: use `initialize` via proxy constructor `data` (impl stays locked).
     constructor(
         string memory uri_,
-        BeamioCurrency.CurrencyType currency_,
+        uint8 currency_,
         uint256 pointsUnitPriceInCurrencyE6_,
         address initialOwner,
         address gateway_
@@ -247,7 +247,7 @@ contract BeamioUserCard is ERC1155, Ownable, ReentrancyGuard {
     /// @notice BeaconProxy-only bootstrap. CREATE cards have init locked in the constructor.
     function initialize(
         string memory uri_,
-        BeamioCurrency.CurrencyType currency_,
+        uint8 currency_,
         uint256 pointsUnitPriceInCurrencyE6_,
         address initialOwner,
         address gateway_,
@@ -265,7 +265,7 @@ contract BeamioUserCard is ERC1155, Ownable, ReentrancyGuard {
 
     function _bootstrapCardState(
         string memory uri_,
-        BeamioCurrency.CurrencyType currency_,
+        uint8 currency_,
         uint256 pointsUnitPriceInCurrencyE6_,
         address initialOwner,
         address gateway_
@@ -274,6 +274,8 @@ contract BeamioUserCard is ERC1155, Ownable, ReentrancyGuard {
         gateway = gateway_;
         debugGateway = gateway_;
         uri_; // kept for ABI compatibility; metadata base URI is shared in factory
+
+        if (currency_ >= 9 && currency_ <= 15) revert();
 
         currency = currency_;
         pointsUnitPriceInCurrencyE6 = pointsUnitPriceInCurrencyE6_;
@@ -383,49 +385,13 @@ contract BeamioUserCard is ERC1155, Ownable, ReentrancyGuard {
         onlyAuthorizedGateway
         nonReentrant
     {
-        if (userEOA == address(0)) revert BM_ZeroAddress();
-        if (amount == 0) revert UC_AmountZero();
-
-        bytes memory data = _callModule(
-            MODULE_FAUCET,
-            abi.encodeWithSelector(IBeamioFaucetModuleV1.validateAndRecordFreeFaucet.selector, userEOA, id, amount)
-        );
-        (uint256 outId, uint256 outAmount) = abi.decode(data, (uint256, uint256));
-
-        address acct = _toAccount(userEOA);
-        _syncActiveToBestValid(acct);
-        bool hasValidCard = (activeMembershipId[acct] != 0);
-        _mint(acct, outId, outAmount, "");
-        uint256 pointsDelta6 = (outId == POINTS_ID) ? outAmount : 0;
-        (uint256 issuedBefore, uint256 upgradedBefore) = _membershipFlowTotals();
-        if (!hasValidCard) _issueCardByPointsDelta_AssumingNoValidCard(acct, pointsDelta6);
-        else if (pointsDelta6 > 0) _maybeUpgrade(acct, pointsDelta6);
-        _recordAdminMembershipFlowForOperatorAndParents(owner(), issuedBefore, upgradedBefore);
-        emit FaucetClaimed(outId, userEOA, acct, outAmount, FaucetStorage.layout().faucetClaimed[outId][userEOA]);
+        BeamioUserCardGatewayMintLib.faucetByGateway(IBeamioUserCardSelfDelegate(address(this)), userEOA, id, amount);
     }
 
     /// @notice Gateway mint for paid faucet；资金流由 FactoryPaymaster.purchaseFaucetForUser 处理
     /// @dev 与 mintPointsByGateway 一致：mint 后需触发会员发卡/升级，否则 totalActiveMemberships 不更新
     function mintFaucetByGateway(address userEOA, uint256 id, uint256 amount6) external onlyAuthorizedGateway nonReentrant {
-        if (userEOA == address(0)) revert BM_ZeroAddress();
-        if (amount6 == 0) revert UC_AmountZero();
-
-        bytes memory data = _callModule(
-            MODULE_FAUCET,
-            abi.encodeWithSelector(IBeamioFaucetModuleV1.validateAndRecordPaidFaucet.selector, userEOA, id, amount6)
-        );
-        (uint256 outId, uint256 outAmount) = abi.decode(data, (uint256, uint256));
-
-        address acct = _toAccount(userEOA);
-        _mint(acct, outId, outAmount, "");
-        uint256 pointsDelta6 = (outId == POINTS_ID) ? outAmount : 0;
-        if (pointsDelta6 > 0) {
-            (uint256 issuedBefore, uint256 upgradedBefore) = _membershipFlowTotals();
-            _maybeIssueOnlyIfNoneOrExpiredByPointsDelta(acct, pointsDelta6);
-            _maybeUpgrade(acct, pointsDelta6);
-            _recordAdminMembershipFlowForOperatorAndParents(owner(), issuedBefore, upgradedBefore);
-        }
-        emit FaucetClaimed(outId, userEOA, acct, outAmount, FaucetStorage.layout().faucetClaimed[outId][userEOA]);
+        BeamioUserCardGatewayMintLib.mintFaucetByGateway(IBeamioUserCardSelfDelegate(address(this)), userEOA, id, amount6);
     }
 
     // ==========================================================
@@ -909,38 +875,7 @@ contract BeamioUserCard is ERC1155, Ownable, ReentrancyGuard {
     function _hasValidCard(address acct) internal view returns (bool) {
         uint256 id = activeMembershipId[acct];
         return (id >= NFT_START_ID && id < ISSUED_NFT_START_ID && balanceOf(acct, id) > 0 && !_isExpired(id));
-    }
-
-    function _syncActiveToBestValid(address user) internal {
-        _callModule(
-            MODULE_MEMBERSHIP_STATS,
-            abi.encodeWithSelector(IBeamioMembershipStatsModuleV1.syncActiveToBestValid.selector, user)
-        );
-    }
-
-    function _maybeIssueOnlyIfNoneOrExpiredByPointsDelta(address acctOrEOA, uint256 pointsDelta6) internal {
-        _callModule(
-            MODULE_MEMBERSHIP_STATS,
-            abi.encodeWithSelector(
-                IBeamioMembershipStatsModuleV1.maybeIssueOnlyIfNoneOrExpiredByPointsDelta.selector,
-                acctOrEOA,
-                pointsDelta6
-            )
-        );
-    }
-
-    function _issueCardByPointsDelta_AssumingNoValidCard(address acct, uint256 pointsDelta6) internal {
-        _callModule(
-            MODULE_MEMBERSHIP_STATS,
-            abi.encodeWithSelector(
-                IBeamioMembershipStatsModuleV1.issueCardByPointsDelta_AssumingNoValidCard.selector,
-                acct,
-                pointsDelta6
-            )
-        );
-    }
-
-    function _membershipFlowTotals() internal view returns (uint256 issued, uint256 upgraded) {
+    }    function _membershipFlowTotals() internal view returns (uint256 issued, uint256 upgraded) {
         return (totalMembershipIssued, totalMembershipUpgraded);
     }
 

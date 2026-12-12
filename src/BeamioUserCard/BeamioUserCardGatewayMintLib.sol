@@ -2,6 +2,8 @@
 pragma solidity ^0.8.20;
 
 import "./Errors.sol";
+import "./FaucetStorage.sol";
+import "./BeamioUserCardModuleRouterLib.sol";
 import "./AdminStatsStorage.sol";
 import "./BeamioERC1155Logic.sol";
 import "./BeamioUserCardInterfaces.sol";
@@ -24,6 +26,7 @@ library BeamioUserCardGatewayMintLib {
     uint256 internal constant POINTS_ID = BeamioERC1155Logic.POINTS_ID;
     uint8 internal constant MODULE_GOVERNANCE = BeamioUserCardModuleKinds.GOVERNANCE;
     uint8 internal constant MODULE_MEMBERSHIP_STATS = BeamioUserCardModuleKinds.MEMBERSHIP_STATS;
+    uint8 internal constant MODULE_FAUCET = 1;
     uint8 internal constant MODULE_CHARGE_REWARD = BeamioUserCardModuleKinds.CHARGE_REWARD;
 
     function _chargeRewardModule() private view returns (address module) {
@@ -177,5 +180,106 @@ library BeamioUserCardGatewayMintLib {
         // NFC / POS top-up via Factory executeForAdmin — #0 + #13 (paid base) in this call.
         _recordTopupCumulativeStatInSameCall(user, points6);
         delegate.cardSelfEmitAdminPointsMinted(acct, totalPoints6);
+    }
+
+    function _callCardModule(uint8 moduleKind, bytes memory data) private returns (bytes memory ret) {
+        address module = BeamioUserCardModuleRouterLib.module(
+            IGatewayMintCardFactoryGw(address(this)).factoryGateway(), moduleKind
+        );
+        (bool ok, bytes memory out) = module.delegatecall(data);
+        ret = out;
+        if (!ok) {
+            if (ret.length > 0) assembly { revert(add(ret, 32), mload(ret)) }
+            revert UC_RedeemDelegateFailed(ret);
+        }
+    }
+
+
+    function faucetByGateway(
+        IBeamioUserCardSelfDelegate delegate,
+        address userEOA,
+        uint256 id,
+        uint256 amount
+    ) external {
+        if (userEOA == address(0)) revert BM_ZeroAddress();
+        if (amount == 0) revert UC_AmountZero();
+        bytes memory data = _callCardModule(
+            MODULE_FAUCET,
+            abi.encodeWithSelector(
+                IBeamioFaucetModuleV1.validateAndRecordFreeFaucet.selector, userEOA, id, amount
+            )
+        );
+        (uint256 outId, uint256 outAmount) = abi.decode(data, (uint256, uint256));
+        address acct = delegate.cardSelfToAccount(userEOA);
+        _callCardModule(
+            MODULE_MEMBERSHIP_STATS,
+            abi.encodeWithSelector(IBeamioMembershipStatsModuleV1.syncActiveToBestValid.selector, acct)
+        );
+        bool hasValidCard = delegate.cardSelfActiveMembershipId(acct) != 0;
+        delegate.cardSelfMint(acct, outId, outAmount);
+        uint256 pointsDelta6 = outId == POINTS_ID ? outAmount : 0;
+        (uint256 issuedBefore, uint256 upgradedBefore) = delegate.cardSelfMembershipFlowTotals();
+        if (!hasValidCard) {
+            _callCardModule(
+                MODULE_MEMBERSHIP_STATS,
+                abi.encodeWithSelector(
+                    IBeamioMembershipStatsModuleV1.issueCardByPointsDelta_AssumingNoValidCard.selector,
+                    acct,
+                    pointsDelta6
+                )
+            );
+        } else if (pointsDelta6 > 0) {
+            _callCardModule(
+                MODULE_MEMBERSHIP_STATS,
+                abi.encodeWithSelector(IBeamioMembershipStatsModuleV1.maybeUpgrade.selector, acct, pointsDelta6)
+            );
+        }
+        delegate.cardSelfRecordAdminMembershipFlow(
+            IGatewayMintCardFactoryGw(address(this)).owner(), issuedBefore, upgradedBefore
+        );
+        delegate.cardSelfEmitFaucetClaimed(
+            outId, userEOA, acct, outAmount, FaucetStorage.layout().faucetClaimed[outId][userEOA]
+        );
+    }
+
+    function mintFaucetByGateway(
+        IBeamioUserCardSelfDelegate delegate,
+        address userEOA,
+        uint256 id,
+        uint256 amount6
+    ) external {
+        if (userEOA == address(0)) revert BM_ZeroAddress();
+        if (amount6 == 0) revert UC_AmountZero();
+        bytes memory data = _callCardModule(
+            MODULE_FAUCET,
+            abi.encodeWithSelector(
+                IBeamioFaucetModuleV1.validateAndRecordPaidFaucet.selector, userEOA, id, amount6
+            )
+        );
+        (uint256 outId, uint256 outAmount) = abi.decode(data, (uint256, uint256));
+        address acct = delegate.cardSelfToAccount(userEOA);
+        delegate.cardSelfMint(acct, outId, outAmount);
+        uint256 pointsDelta6 = outId == POINTS_ID ? outAmount : 0;
+        if (pointsDelta6 > 0) {
+            (uint256 issuedBefore, uint256 upgradedBefore) = delegate.cardSelfMembershipFlowTotals();
+            _callCardModule(
+                MODULE_MEMBERSHIP_STATS,
+                abi.encodeWithSelector(
+                    IBeamioMembershipStatsModuleV1.maybeIssueOnlyIfNoneOrExpiredByPointsDelta.selector,
+                    acct,
+                    pointsDelta6
+                )
+            );
+            _callCardModule(
+                MODULE_MEMBERSHIP_STATS,
+                abi.encodeWithSelector(IBeamioMembershipStatsModuleV1.maybeUpgrade.selector, acct, pointsDelta6)
+            );
+            delegate.cardSelfRecordAdminMembershipFlow(
+                IGatewayMintCardFactoryGw(address(this)).owner(), issuedBefore, upgradedBefore
+            );
+        }
+        delegate.cardSelfEmitFaucetClaimed(
+            outId, userEOA, acct, outAmount, FaucetStorage.layout().faucetClaimed[outId][userEOA]
+        );
     }
 }
