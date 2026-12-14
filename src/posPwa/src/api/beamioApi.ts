@@ -33,6 +33,7 @@ export async function fetchMerchantCardStripeStatus(cardAddress: string): Promis
 	linked: boolean
 	chargesEnabled?: boolean
 	detailsSubmitted?: boolean
+	topupEnabled?: boolean
 }> {
 	const res = await fetch(`${BEAMIO_API}/api/merchantCardStripe/status`, {
 		method: 'POST',
@@ -46,6 +47,7 @@ export async function fetchMerchantCardStripeStatus(cardAddress: string): Promis
 		linked: json.linked === true,
 		chargesEnabled: json.chargesEnabled === true,
 		detailsSubmitted: json.detailsSubmitted === true,
+		topupEnabled: typeof json.topupEnabled === 'boolean' ? json.topupEnabled : undefined,
 	}
 }
 

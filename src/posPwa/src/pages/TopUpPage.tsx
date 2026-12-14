@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
 	fetchCardCurrencyCode,
+	fetchMerchantCardStripeStatus,
 	fetchCardMetadataRoot,
 	fetchCardMetadataTiersBundle,
 	fetchCardOwner,
@@ -118,6 +119,62 @@ export function TopUpPage() {
 	const membershipKyc = usePosMembershipKyc()
 
 	const [phase, setPhase] = useState<TopUpPhase>('method')
+	type StripeGateStatus = Awaited<ReturnType<typeof fetchMerchantCardStripeStatus>>
+	type StripeGateState = { card: string; status: StripeGateStatus | null; failed: boolean }
+	const isStripeTopupReady = (status: StripeGateStatus | null): boolean =>
+		status !== null &&
+		status.connected === true &&
+		status.linked === true &&
+		status.chargesEnabled === true &&
+		status.detailsSubmitted === true &&
+		status.topupEnabled === true
+	const currentStripeCard = merchantInfraCard?.trim() ?? ''
+	const latestStripeCardRef = useRef(currentStripeCard)
+	const selectedStripeCardRef = useRef('')
+	const [stripeGate, setStripeGate] = useState<StripeGateState | null>(null)
+	const stripeGateForCard = stripeGate && stripeGate.card === currentStripeCard ? stripeGate : null
+	const stripeGateReady = isStripeTopupReady(stripeGateForCard?.status ?? null)
+	const stripeGateLevel: 'loading' | 'ready' | 'disabled' | 'unknown' = !currentStripeCard
+		? 'unknown'
+		: !stripeGateForCard
+			? 'loading'
+			: stripeGateReady
+				? 'ready'
+				: stripeGateForCard.failed || typeof stripeGateForCard.status?.topupEnabled !== 'boolean'
+					? 'unknown'
+					: 'disabled'
+	const stripeNotice =
+		stripeGateLevel === 'loading'
+			? 'Checking Stripe top-up status...'
+			: stripeGateLevel === 'disabled'
+				? 'Stripe physical card top-up is disabled for this merchant card.'
+				: stripeGateLevel === 'unknown'
+					? 'Stripe top-up status is unavailable. Please try again later.'
+					: undefined
+
+	useEffect(() => {
+		latestStripeCardRef.current = currentStripeCard
+		selectedStripeCardRef.current = ''
+		setStripeGate(null)
+	}, [currentStripeCard])
+
+	useEffect(() => {
+		let cancelled = false
+		if (phase === 'method' && currentStripeCard) {
+			void fetchMerchantCardStripeStatus(currentStripeCard)
+				.then((status) => {
+					if (cancelled || latestStripeCardRef.current !== currentStripeCard) return
+					setStripeGate({ card: currentStripeCard, status, failed: false })
+				})
+				.catch(() => {
+					if (cancelled || latestStripeCardRef.current !== currentStripeCard) return
+					setStripeGate({ card: currentStripeCard, status: null, failed: true })
+				})
+		}
+		return () => {
+			cancelled = true
+		}
+	}, [phase, currentStripeCard])
 	const [scanCompleted, setScanCompleted] = useState(false)
 	const [draft, setDraft] = useState<TopupDraft | null>(null)
 	const [selectedMethod, setSelectedMethod] = useState<TopupPaymentMethodRaw | null>(null)
@@ -356,9 +413,32 @@ export function TopUpPage() {
 					return
 				}
 				setTopupProgress('preparing')
-				setPhase('stripe-tap-to-pay')
+				const selectedStripeCard = selectedStripeCardRef.current
+				if (cancelled) return
+				if (!selectedStripeCard || latestStripeCardRef.current !== selectedStripeCard) {
+					goHome('Merchant card changed. Please start the top-up again.')
+					return
+				}
 				try {
 					const currency = (await fetchCardCurrencyCode(merchantInfraCard?.trim() ?? '')) ?? 'CAD'
+						const queriedCard = merchantInfraCard?.trim() ?? ''
+						const cardStatus = await fetchMerchantCardStripeStatus(queriedCard)
+						if (cancelled) return
+						if (
+							!queriedCard ||
+							latestStripeCardRef.current !== queriedCard ||
+							selectedStripeCardRef.current !== queriedCard
+						) {
+							throw new Error('Merchant card changed. Please start the top-up again.')
+						}
+						if (!isStripeTopupReady(cardStatus)) {
+							throw new Error(
+								cardStatus.topupEnabled === false
+									? 'Stripe physical card top-up is disabled for this merchant card.'
+									: 'Stripe top-up status is unavailable for this merchant card.',
+							)
+						}
+						setPhase('stripe-tap-to-pay')
 					const result = await collectStripePhysicalTopup({
 						cardAddress: merchantInfraCard?.trim() ?? '',
 						buyerEoa,
@@ -525,9 +605,17 @@ export function TopUpPage() {
 		return (
 			<>
 			<TopupPaymentMethodPage
-				policy={POS_TERMINAL_TOPUP_POLICY_ALL}
+				policy={{
+					...POS_TERMINAL_TOPUP_POLICY_ALL,
+					allowTopupStripePhysicalCard: stripeGateReady,
+				}}
+				stripeNotice={stripeNotice}
 				onCancel={() => goHome()}
 				onSelect={(method) => {
+					if (method === 'stripePhysicalCard') {
+						if (!isStripeTopupReady(stripeGateForCard?.status ?? null)) return
+						selectedStripeCardRef.current = currentStripeCard
+					}
 					setSelectedMethod(method)
 					setPhase('amount')
 				}}
@@ -577,7 +665,7 @@ export function TopUpPage() {
 		return (
 			<PosFlowLoadingShell
 				title="Top-up"
-				subtitle="Customer verified. Present a card for Tap to Pay…"
+				subtitle="Follow the card reader prompts to continue."
 				bg="bg-[#f2f2f7]"
 			/>
 		)

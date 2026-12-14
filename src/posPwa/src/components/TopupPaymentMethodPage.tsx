@@ -43,10 +43,12 @@ function MethodIcon({ method }: { method: TopupPaymentMethodRaw }) {
 
 export function TopupPaymentMethodPage({
 	policy,
+	stripeNotice,
 	onCancel,
 	onSelect,
 }: {
 	policy: PosTerminalTopupPolicy
+	stripeNotice?: string
 	onCancel: () => void
 	onSelect: (method: TopupPaymentMethodRaw) => void
 }) {
@@ -75,6 +77,14 @@ export function TopupPaymentMethodPage({
 							<p className="mt-2 text-sm text-slate-500">
 								Choose a method before entering the top-up amount.
 							</p>
+							{stripeNotice ? (
+								<p className="mt-2 text-sm font-semibold text-amber-700">{stripeNotice}</p>
+							) : null}
+							{methods.includes('stripePhysicalCard') ? (
+								<p className="mt-2 text-sm text-slate-500">
+									Built-in iPhone Tap to Pay is unavailable in TestFlight and App Store builds.
+								</p>
+							) : null}
 						</div>
 						<div className="grid grid-cols-2 gap-3">
 							{orderedMethods.map((method) => {
