@@ -59,7 +59,10 @@
   "embeddedZip": {
     "android": "src/android/softPOS/app/src/main/assets/BeamioPOS.zip",
     "ios": "src/iOS/softPOS/softPOS/BeamioPOS.zip",
-    "expectedSha256": "b726411c9275985cc8515d15c64c0b592fec4b30cf5e4da374ebd813d336be7e",
+    "expectedSha256": {
+      "android": "b726411c9275985cc8515d15c64c0b592fec4b30cf5e4da374ebd813d336be7e",
+      "ios": "875fcd3684c1e48b723580c4946e9d3ffdff59f1f323e41e7add743c17bd586a"
+    },
     "exactlyOnePerShell": true
   },
   "domainPackageAllowlist": [

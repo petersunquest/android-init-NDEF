@@ -16,7 +16,7 @@ import {
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const defaultRoot = path.resolve(scriptDir, '..');
-const EXPECTED_SCAN_LIBRARY_SHA256 = 'ef35f247324103875ea263d829e5d72a43bd46c68c20e63c629995897cd94767';
+const EXPECTED_SCAN_LIBRARY_SHA256 = '68cdb80f42931e149150052fa30a57fbf524a74fbc0c4c371b02f96233d593da';
 
 function parseArgs(args) {
   const parsed = { mode: 'release', root: defaultRoot };

@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 export const START_COMMIT = '4bb05fd36e38e4a8bdb54f0c3895e504b7e1e98f';
-export const EXPECTED_LIST_SHA256 = 'e6a6a01b151c2e8198d95667ac8af71e17de25762e0b6ec8ffee48dcbd5a22bd';
+export const EXPECTED_LIST_SHA256 = 'a5b83769a3b17f7bd8cd02a9cb758397d6dd6e58a359768220aaa88b242c103f';
 export const EXPECTED_GUARD_SHA256 = '105a7e9d5f2106db20d70e018ff5d657fe707e94aab007f9054a23ae69ca3d22';
 
 export function sha256(bytes) {
@@ -25,6 +25,10 @@ export function readPinnedList(listPath) {
   const list = JSON.parse(bytes.toString('utf8'));
   if (list.schemaVersion !== 2 || !Array.isArray(list.scope) || !Array.isArray(list.patterns) || !Array.isArray(list.pathRules)) {
     throw new Error('identifier list schema is invalid');
+  }
+  const pinned = list.embeddedZip?.expectedSha256;
+  if (!pinned || !/^[0-9a-f]{64}$/.test(pinned.android ?? '') || !/^[0-9a-f]{64}$/.test(pinned.ios ?? '')) {
+    throw new Error('identifier list embeddedZip.expectedSha256 must pin exactly one android and one ios SHA-256');
   }
   return { list, bytes, sha256: actual };
 }
@@ -328,7 +332,7 @@ export function scanTree(root, list) {
     const expected = result.zipCounts[shellRoot].items.find((item) => item.path === expectedPath);
     if (!expected) {
       result.gateIssues.push({ path: expectedPath, category: 'EMBEDDED_ZIP_MISSING', detail: 'expected embedded ZIP is missing or is a symlink' });
-    } else if (expected.sha256 !== list.embeddedZip.expectedSha256) {
+    } else if (expected.sha256 !== (shellRoot === list.scope[0] ? list.embeddedZip.expectedSha256.android : list.embeddedZip.expectedSha256.ios)) {
       result.gateIssues.push({ path: expectedPath, category: 'EMBEDDED_ZIP_SHA256', detail: expected.sha256 ?? 'symlink' });
     }
   }
